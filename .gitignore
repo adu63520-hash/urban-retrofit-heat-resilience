@@ -5,6 +5,7 @@ __pycache__/
 *.egg-info/
 
 # Local-only symlinks to large external datasets (see README for open download links)
+data/epw
 data/ifc
 data/recs2020
 data/epw_global
