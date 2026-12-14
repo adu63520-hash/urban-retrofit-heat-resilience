@@ -1,0 +1,912 @@
+{
+  "tier2_current_uhi": {
+    "n_urban_records": 14415,
+    "total_urban_homes_millions": 100.44,
+    "subgroups": [
+      {
+        "subgroup": "All Urban Homes",
+        "weighted_millions": 100.44,
+        "baseline_danger_pct": 92.5,
+        "baseline_danger_millions": 92.9,
+        "mean_base_peak_hi_c": 46.45,
+        "r1_maladaptation_pct": 65.3,
+        "r1_delta_hi_c": 0.82,
+        "r4_danger_pct": 31.13,
+        "r3_danger_pct": 51.53
+      },
+      {
+        "subgroup": "Elderly (65+)",
+        "weighted_millions": 30.04,
+        "baseline_danger_pct": 92.91,
+        "baseline_danger_millions": 27.91,
+        "mean_base_peak_hi_c": 46.47,
+        "r1_maladaptation_pct": 62.82,
+        "r1_delta_hi_c": 0.69,
+        "r4_danger_pct": 29.22,
+        "r3_danger_pct": 51.28
+      },
+      {
+        "subgroup": "Electric Medical Device",
+        "weighted_millions": 13.22,
+        "baseline_danger_pct": 92.52,
+        "baseline_danger_millions": 12.23,
+        "mean_base_peak_hi_c": 46.48,
+        "r1_maladaptation_pct": 64.98,
+        "r1_delta_hi_c": 0.83,
+        "r4_danger_pct": 31.64,
+        "r3_danger_pct": 51.78
+      },
+      {
+        "subgroup": "Low-Income (<$35k)",
+        "weighted_millions": 29.9,
+        "baseline_danger_pct": 94.59,
+        "baseline_danger_millions": 28.28,
+        "mean_base_peak_hi_c": 47.55,
+        "r1_maladaptation_pct": 74.25,
+        "r1_delta_hi_c": 1.26,
+        "r4_danger_pct": 43.02,
+        "r3_danger_pct": 60.34
+      },
+      {
+        "subgroup": "Black Households",
+        "weighted_millions": 12.02,
+        "baseline_danger_pct": 97.23,
+        "baseline_danger_millions": 11.69,
+        "mean_base_peak_hi_c": 46.66,
+        "r1_maladaptation_pct": 72.91,
+        "r1_delta_hi_c": 0.94,
+        "r4_danger_pct": 33.35,
+        "r3_danger_pct": 48.46
+      },
+      {
+        "subgroup": "Hispanic Households",
+        "weighted_millions": 13.04,
+        "baseline_danger_pct": 94.89,
+        "baseline_danger_millions": 12.38,
+        "mean_base_peak_hi_c": 47.84,
+        "r1_maladaptation_pct": 60.54,
+        "r1_delta_hi_c": 0.87,
+        "r4_danger_pct": 49.74,
+        "r3_danger_pct": 68.94
+      },
+      {
+        "subgroup": "Recent Power Outage",
+        "weighted_millions": 16.77,
+        "baseline_danger_pct": 91.94,
+        "baseline_danger_millions": 15.42,
+        "mean_base_peak_hi_c": 46.5,
+        "r1_maladaptation_pct": 67.87,
+        "r1_delta_hi_c": 0.97,
+        "r4_danger_pct": 32.93,
+        "r3_danger_pct": 51.95
+      },
+      {
+        "subgroup": "Urban Mobile Homes",
+        "weighted_millions": 3.31,
+        "baseline_danger_pct": 91.94,
+        "baseline_danger_millions": 3.04,
+        "mean_base_peak_hi_c": 50.71,
+        "r1_maladaptation_pct": 96.01,
+        "r1_delta_hi_c": 2.91,
+        "r4_danger_pct": 77.6,
+        "r3_danger_pct": 91.94
+      },
+      {
+        "subgroup": "Multifamily 5+ Units",
+        "weighted_millions": 22.27,
+        "baseline_danger_pct": 91.93,
+        "baseline_danger_millions": 20.47,
+        "mean_base_peak_hi_c": 46.12,
+        "r1_maladaptation_pct": 75.9,
+        "r1_delta_hi_c": 1.22,
+        "r4_danger_pct": 41.31,
+        "r3_danger_pct": 50.67
+      },
+      {
+        "subgroup": "Single-Family Detached",
+        "weighted_millions": 58.8,
+        "baseline_danger_pct": 92.61,
+        "baseline_danger_millions": 54.45,
+        "mean_base_peak_hi_c": 46.26,
+        "r1_maladaptation_pct": 57.7,
+        "r1_delta_hi_c": 0.46,
+        "r4_danger_pct": 23.0,
+        "r3_danger_pct": 49.38
+      }
+    ],
+    "by_city_climate": [
+      {
+        "subgroup": "Phoenix",
+        "weighted_millions": 14.22,
+        "baseline_danger_pct": 100.0,
+        "baseline_danger_millions": 14.22,
+        "mean_base_peak_hi_c": 49.76,
+        "r1_maladaptation_pct": 37.28,
+        "r1_delta_hi_c": 0.27,
+        "r4_danger_pct": 63.0,
+        "r3_danger_pct": 95.87
+      },
+      {
+        "subgroup": "Houston",
+        "weighted_millions": 18.31,
+        "baseline_danger_pct": 100.0,
+        "baseline_danger_millions": 18.31,
+        "mean_base_peak_hi_c": 48.86,
+        "r1_maladaptation_pct": 41.09,
+        "r1_delta_hi_c": 0.38,
+        "r4_danger_pct": 73.05,
+        "r3_danger_pct": 93.06
+      },
+      {
+        "subgroup": "Chicago",
+        "weighted_millions": 32.94,
+        "baseline_danger_pct": 99.9,
+        "baseline_danger_millions": 32.91,
+        "mean_base_peak_hi_c": 47.72,
+        "r1_maladaptation_pct": 73.38,
+        "r1_delta_hi_c": 0.96,
+        "r4_danger_pct": 25.58,
+        "r3_danger_pct": 57.51
+      },
+      {
+        "subgroup": "Washington",
+        "weighted_millions": 28.72,
+        "baseline_danger_pct": 95.57,
+        "baseline_danger_millions": 27.45,
+        "mean_base_peak_hi_c": 44.16,
+        "r1_maladaptation_pct": 77.89,
+        "r1_delta_hi_c": 0.67,
+        "r4_danger_pct": 1.78,
+        "r3_danger_pct": 7.47
+      },
+      {
+        "subgroup": "Los_Angeles",
+        "weighted_millions": 6.25,
+        "baseline_danger_pct": 0.34,
+        "baseline_danger_millions": 0.02,
+        "mean_base_peak_hi_c": 35.7,
+        "r1_maladaptation_pct": 99.49,
+        "r1_delta_hi_c": 3.37,
+        "r4_danger_pct": 0.0,
+        "r3_danger_pct": 0.0
+      }
+    ]
+  },
+  "tier2_2050_warming_plus2c": {
+    "n_urban_records": 14415,
+    "total_urban_homes_millions": 100.44,
+    "subgroups": [
+      {
+        "subgroup": "All Urban Homes",
+        "weighted_millions": 100.44,
+        "baseline_danger_pct": 93.94,
+        "baseline_danger_millions": 94.35,
+        "mean_base_peak_hi_c": 48.62,
+        "r1_maladaptation_pct": 52.38,
+        "r1_delta_hi_c": 0.51,
+        "r4_danger_pct": 61.42,
+        "r3_danger_pct": 76.44
+      },
+      {
+        "subgroup": "Elderly (65+)",
+        "weighted_millions": 30.04,
+        "baseline_danger_pct": 93.99,
+        "baseline_danger_millions": 28.23,
+        "mean_base_peak_hi_c": 48.62,
+        "r1_maladaptation_pct": 48.75,
+        "r1_delta_hi_c": 0.38,
+        "r4_danger_pct": 61.01,
+        "r3_danger_pct": 76.16
+      },
+      {
+        "subgroup": "Electric Medical Device",
+        "weighted_millions": 13.22,
+        "baseline_danger_pct": 94.06,
+        "baseline_danger_millions": 12.43,
+        "mean_base_peak_hi_c": 48.67,
+        "r1_maladaptation_pct": 50.54,
+        "r1_delta_hi_c": 0.52,
+        "r4_danger_pct": 62.23,
+        "r3_danger_pct": 76.7
+      },
+      {
+        "subgroup": "Low-Income (<$35k)",
+        "weighted_millions": 29.9,
+        "baseline_danger_pct": 96.11,
+        "baseline_danger_millions": 28.74,
+        "mean_base_peak_hi_c": 49.75,
+        "r1_maladaptation_pct": 62.4,
+        "r1_delta_hi_c": 0.96,
+        "r4_danger_pct": 67.43,
+        "r3_danger_pct": 80.85
+      },
+      {
+        "subgroup": "Black Households",
+        "weighted_millions": 12.02,
+        "baseline_danger_pct": 98.6,
+        "baseline_danger_millions": 11.86,
+        "mean_base_peak_hi_c": 48.88,
+        "r1_maladaptation_pct": 58.48,
+        "r1_delta_hi_c": 0.63,
+        "r4_danger_pct": 55.5,
+        "r3_danger_pct": 73.92
+      },
+      {
+        "subgroup": "Hispanic Households",
+        "weighted_millions": 13.04,
+        "baseline_danger_pct": 95.98,
+        "baseline_danger_millions": 12.52,
+        "mean_base_peak_hi_c": 49.96,
+        "r1_maladaptation_pct": 50.99,
+        "r1_delta_hi_c": 0.59,
+        "r4_danger_pct": 73.14,
+        "r3_danger_pct": 84.3
+      },
+      {
+        "subgroup": "Recent Power Outage",
+        "weighted_millions": 16.77,
+        "baseline_danger_pct": 93.08,
+        "baseline_danger_millions": 15.61,
+        "mean_base_peak_hi_c": 48.71,
+        "r1_maladaptation_pct": 54.94,
+        "r1_delta_hi_c": 0.66,
+        "r4_danger_pct": 62.18,
+        "r3_danger_pct": 77.21
+      },
+      {
+        "subgroup": "Urban Mobile Homes",
+        "weighted_millions": 3.31,
+        "baseline_danger_pct": 93.59,
+        "baseline_danger_millions": 3.1,
+        "mean_base_peak_hi_c": 53.03,
+        "r1_maladaptation_pct": 94.58,
+        "r1_delta_hi_c": 2.65,
+        "r4_danger_pct": 91.94,
+        "r3_danger_pct": 91.94
+      },
+      {
+        "subgroup": "Multifamily 5+ Units",
+        "weighted_millions": 22.27,
+        "baseline_danger_pct": 93.79,
+        "baseline_danger_millions": 20.88,
+        "mean_base_peak_hi_c": 48.17,
+        "r1_maladaptation_pct": 62.21,
+        "r1_delta_hi_c": 0.88,
+        "r4_danger_pct": 58.08,
+        "r3_danger_pct": 70.99
+      },
+      {
+        "subgroup": "Single-Family Detached",
+        "weighted_millions": 58.8,
+        "baseline_danger_pct": 93.64,
+        "baseline_danger_millions": 55.07,
+        "mean_base_peak_hi_c": 48.46,
+        "r1_maladaptation_pct": 44.83,
+        "r1_delta_hi_c": 0.15,
+        "r4_danger_pct": 61.61,
+        "r3_danger_pct": 78.15
+      }
+    ],
+    "by_city_climate": [
+      {
+        "subgroup": "Phoenix",
+        "weighted_millions": 14.22,
+        "baseline_danger_pct": 100.0,
+        "baseline_danger_millions": 14.22,
+        "mean_base_peak_hi_c": 51.61,
+        "r1_maladaptation_pct": 32.89,
+        "r1_delta_hi_c": 0.03,
+        "r4_danger_pct": 91.36,
+        "r3_danger_pct": 98.68
+      },
+      {
+        "subgroup": "Houston",
+        "weighted_millions": 18.31,
+        "baseline_danger_pct": 100.0,
+        "baseline_danger_millions": 18.31,
+        "mean_base_peak_hi_c": 51.04,
+        "r1_maladaptation_pct": 33.94,
+        "r1_delta_hi_c": 0.08,
+        "r4_danger_pct": 100.0,
+        "r3_danger_pct": 100.0
+      },
+      {
+        "subgroup": "Chicago",
+        "weighted_millions": 32.94,
+        "baseline_danger_pct": 100.0,
+        "baseline_danger_millions": 32.94,
+        "mean_base_peak_hi_c": 50.01,
+        "r1_maladaptation_pct": 59.68,
+        "r1_delta_hi_c": 0.59,
+        "r4_danger_pct": 78.85,
+        "r3_danger_pct": 93.16
+      },
+      {
+        "subgroup": "Washington",
+        "weighted_millions": 28.72,
+        "baseline_danger_pct": 98.48,
+        "baseline_danger_millions": 28.29,
+        "mean_base_peak_hi_c": 46.34,
+        "r1_maladaptation_pct": 55.27,
+        "r1_delta_hi_c": 0.33,
+        "r4_danger_pct": 15.39,
+        "r3_danger_pct": 47.89
+      },
+      {
+        "subgroup": "Los_Angeles",
+        "weighted_millions": 6.25,
+        "baseline_danger_pct": 9.58,
+        "baseline_danger_millions": 0.6,
+        "mean_base_peak_hi_c": 37.91,
+        "r1_maladaptation_pct": 98.9,
+        "r1_delta_hi_c": 3.28,
+        "r4_danger_pct": 0.0,
+        "r3_danger_pct": 0.0
+      }
+    ]
+  },
+  "tier3_municipal_policy": {
+    "budget_usd": 10000000000.0,
+    "w_res_grid": [
+      0.0,
+      0.05,
+      0.12,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "pareto_frontier": {
+      "Pure_VLM_Heuristic": [
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 100.0,
+          "homes_retrofitted_k": 1668.5,
+          "co2_abated_mt_yr": 5.062,
+          "homes_lifted_danger_k": 60.1,
+          "vuln_homes_lifted_k": 26.8,
+          "maladaptation_rate_pct": 68.79,
+          "w_res": 4.0
+        }
+      ],
+      "Traditional_Full_Audit": [
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1004.1,
+          "co2_abated_mt_yr": 3.69,
+          "homes_lifted_danger_k": 3.0,
+          "vuln_homes_lifted_k": 2.6,
+          "maladaptation_rate_pct": 77.18,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 989.1,
+          "co2_abated_mt_yr": 3.632,
+          "homes_lifted_danger_k": 76.0,
+          "vuln_homes_lifted_k": 62.4,
+          "maladaptation_rate_pct": 64.09,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1119.5,
+          "co2_abated_mt_yr": 3.041,
+          "homes_lifted_danger_k": 527.9,
+          "vuln_homes_lifted_k": 496.8,
+          "maladaptation_rate_pct": 29.24,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1256.4,
+          "co2_abated_mt_yr": 1.971,
+          "homes_lifted_danger_k": 1025.8,
+          "vuln_homes_lifted_k": 981.3,
+          "maladaptation_rate_pct": 3.25,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1371.1,
+          "co2_abated_mt_yr": 1.264,
+          "homes_lifted_danger_k": 1208.9,
+          "vuln_homes_lifted_k": 1155.6,
+          "maladaptation_rate_pct": 0.02,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1405.1,
+          "co2_abated_mt_yr": 1.077,
+          "homes_lifted_danger_k": 1238.2,
+          "vuln_homes_lifted_k": 1176.9,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1411.3,
+          "co2_abated_mt_yr": 1.012,
+          "homes_lifted_danger_k": 1249.2,
+          "vuln_homes_lifted_k": 1190.4,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 53.8,
+          "homes_retrofitted_k": 1407.0,
+          "co2_abated_mt_yr": 0.987,
+          "homes_lifted_danger_k": 1252.2,
+          "vuln_homes_lifted_k": 1196.6,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 4.0
+        }
+      ],
+      "WholeBldg_Annual_BEM": [
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1365.9,
+          "co2_abated_mt_yr": 4.64,
+          "homes_lifted_danger_k": 127.7,
+          "vuln_homes_lifted_k": 72.7,
+          "maladaptation_rate_pct": 60.24,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1355.9,
+          "co2_abated_mt_yr": 4.597,
+          "homes_lifted_danger_k": 186.9,
+          "vuln_homes_lifted_k": 120.7,
+          "maladaptation_rate_pct": 54.54,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1382.6,
+          "co2_abated_mt_yr": 4.456,
+          "homes_lifted_danger_k": 332.7,
+          "vuln_homes_lifted_k": 253.8,
+          "maladaptation_rate_pct": 45.18,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1513.7,
+          "co2_abated_mt_yr": 3.982,
+          "homes_lifted_danger_k": 713.8,
+          "vuln_homes_lifted_k": 609.6,
+          "maladaptation_rate_pct": 26.41,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1750.7,
+          "co2_abated_mt_yr": 2.989,
+          "homes_lifted_danger_k": 1220.8,
+          "vuln_homes_lifted_k": 1041.6,
+          "maladaptation_rate_pct": 8.23,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1903.5,
+          "co2_abated_mt_yr": 2.06,
+          "homes_lifted_danger_k": 1523.0,
+          "vuln_homes_lifted_k": 1265.9,
+          "maladaptation_rate_pct": 0.92,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1962.8,
+          "co2_abated_mt_yr": 1.675,
+          "homes_lifted_danger_k": 1595.1,
+          "vuln_homes_lifted_k": 1313.8,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1974.6,
+          "co2_abated_mt_yr": 1.577,
+          "homes_lifted_danger_k": 1618.6,
+          "vuln_homes_lifted_k": 1327.2,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 4.0
+        }
+      ],
+      "Carbon_Only_Oracle": [
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 85.0,
+          "homes_retrofitted_k": 1538.0,
+          "co2_abated_mt_yr": 5.118,
+          "homes_lifted_danger_k": 19.4,
+          "vuln_homes_lifted_k": 11.4,
+          "maladaptation_rate_pct": 74.15,
+          "w_res": 4.0
+        }
+      ],
+      "Room3D_0Sensor_Physics": [
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 1497.1,
+          "co2_abated_mt_yr": 5.01,
+          "homes_lifted_danger_k": 77.8,
+          "vuln_homes_lifted_k": 42.1,
+          "maladaptation_rate_pct": 66.2,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 1494.6,
+          "co2_abated_mt_yr": 4.894,
+          "homes_lifted_danger_k": 229.7,
+          "vuln_homes_lifted_k": 167.6,
+          "maladaptation_rate_pct": 55.49,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 1657.7,
+          "co2_abated_mt_yr": 4.385,
+          "homes_lifted_danger_k": 687.9,
+          "vuln_homes_lifted_k": 605.4,
+          "maladaptation_rate_pct": 32.92,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 1880.5,
+          "co2_abated_mt_yr": 3.302,
+          "homes_lifted_danger_k": 1281.9,
+          "vuln_homes_lifted_k": 1115.6,
+          "maladaptation_rate_pct": 10.5,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 2053.0,
+          "co2_abated_mt_yr": 2.223,
+          "homes_lifted_danger_k": 1645.2,
+          "vuln_homes_lifted_k": 1363.4,
+          "maladaptation_rate_pct": 1.23,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 2118.7,
+          "co2_abated_mt_yr": 1.735,
+          "homes_lifted_danger_k": 1744.2,
+          "vuln_homes_lifted_k": 1426.5,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 2126.7,
+          "co2_abated_mt_yr": 1.629,
+          "homes_lifted_danger_k": 1767.1,
+          "vuln_homes_lifted_k": 1436.2,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 88.0,
+          "homes_retrofitted_k": 2129.1,
+          "co2_abated_mt_yr": 1.582,
+          "homes_lifted_danger_k": 1769.7,
+          "vuln_homes_lifted_k": 1441.1,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 4.0
+        }
+      ],
+      "Ours_Room3D_VOI_CRC": [
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 1532.5,
+          "co2_abated_mt_yr": 5.107,
+          "homes_lifted_danger_k": 25.0,
+          "vuln_homes_lifted_k": 14.2,
+          "maladaptation_rate_pct": 73.14,
+          "w_res": 0.0
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 1502.2,
+          "co2_abated_mt_yr": 4.956,
+          "homes_lifted_danger_k": 227.2,
+          "vuln_homes_lifted_k": 178.7,
+          "maladaptation_rate_pct": 53.37,
+          "w_res": 0.05
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 1633.7,
+          "co2_abated_mt_yr": 4.167,
+          "homes_lifted_danger_k": 835.2,
+          "vuln_homes_lifted_k": 743.1,
+          "maladaptation_rate_pct": 19.31,
+          "w_res": 0.12
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 1861.7,
+          "co2_abated_mt_yr": 2.967,
+          "homes_lifted_danger_k": 1404.0,
+          "vuln_homes_lifted_k": 1240.8,
+          "maladaptation_rate_pct": 1.64,
+          "w_res": 0.25
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 2050.1,
+          "co2_abated_mt_yr": 2.066,
+          "homes_lifted_danger_k": 1682.9,
+          "vuln_homes_lifted_k": 1406.4,
+          "maladaptation_rate_pct": 0.02,
+          "w_res": 0.5
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 2100.5,
+          "co2_abated_mt_yr": 1.711,
+          "homes_lifted_danger_k": 1762.4,
+          "vuln_homes_lifted_k": 1445.3,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 1.0
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 2107.4,
+          "co2_abated_mt_yr": 1.583,
+          "homes_lifted_danger_k": 1783.7,
+          "vuln_homes_lifted_k": 1457.8,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 2.0
+        },
+        {
+          "net_const_pct": 85.3,
+          "homes_retrofitted_k": 2105.9,
+          "co2_abated_mt_yr": 1.539,
+          "homes_lifted_danger_k": 1791.1,
+          "vuln_homes_lifted_k": 1462.0,
+          "maladaptation_rate_pct": 0.0,
+          "w_res": 4.0
+        }
+      ]
+    },
+    "joint_mc_w1_50draws": {
+      "Pure_VLM_Heuristic": {
+        "co2_mean": 4.881,
+        "co2_ci95": [
+          4.242,
+          5.718
+        ],
+        "lifted_k_mean": 81.8,
+        "lifted_k_ci95": [
+          43.7,
+          129.2
+        ],
+        "maladapt_pct_mean": 68.18,
+        "maladapt_pct_ci95": [
+          64.75,
+          71.89
+        ]
+      },
+      "Traditional_Full_Audit": {
+        "co2_mean": 1.047,
+        "co2_ci95": [
+          0.625,
+          1.552
+        ],
+        "lifted_k_mean": 1226.2,
+        "lifted_k_ci95": [
+          911.6,
+          1653.6
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "WholeBldg_Annual_BEM": {
+        "co2_mean": 2.024,
+        "co2_ci95": [
+          1.575,
+          2.612
+        ],
+        "lifted_k_mean": 1467.6,
+        "lifted_k_ci95": [
+          1235.6,
+          1762.6
+        ],
+        "maladapt_pct_mean": 0.81,
+        "maladapt_pct_ci95": [
+          0.32,
+          1.41
+        ]
+      },
+      "Carbon_Only_Oracle": {
+        "co2_mean": 5.017,
+        "co2_ci95": [
+          4.251,
+          5.942
+        ],
+        "lifted_k_mean": 25.0,
+        "lifted_k_ci95": [
+          9.3,
+          46.2
+        ],
+        "maladapt_pct_mean": 73.94,
+        "maladapt_pct_ci95": [
+          71.19,
+          76.11
+        ]
+      },
+      "Room3D_0Sensor_Physics": {
+        "co2_mean": 1.716,
+        "co2_ci95": [
+          1.36,
+          2.2
+        ],
+        "lifted_k_mean": 1696.0,
+        "lifted_k_ci95": [
+          1444.1,
+          2017.1
+        ],
+        "maladapt_pct_mean": 0.01,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.09
+        ]
+      },
+      "Ours_Room3D_VOI_CRC": {
+        "co2_mean": 1.672,
+        "co2_ci95": [
+          1.327,
+          2.126
+        ],
+        "lifted_k_mean": 1728.0,
+        "lifted_k_ci95": [
+          1449.3,
+          2075.9
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "elapsed_sec": 5.14
+}

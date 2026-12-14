@@ -1,0 +1,253 @@
+{
+  "twonode_vs_energyplus_60": {
+    "n_scenarios": 60,
+    "baseline_peak_hi_mae_c": 3.26,
+    "baseline_peak_hi_rmse_c": 4.31,
+    "baseline_peak_hi_bias_c": -0.18,
+    "baseline_peak_hi_pearson_r": 0.89,
+    "r1_maladaptation_sign_agreement_pct": 71.7,
+    "r1_delta_hi_pearson_r": 0.747
+  },
+  "national_physical_mc500": {
+    "n_draws": 500,
+    "perturbations": "Cm +/-30%, U +/-25%, ACH +/-30%, SHGC +/-25%, cross-vent +/-40%, heatwave +/-1.5C, RECS 60-rep weights",
+    "all_urban_base_danger_pct": {
+      "mean": 91.6,
+      "sd": 2.9,
+      "ci95": [
+        83.7,
+        95.3
+      ],
+      "min": 76.4,
+      "max": 96.6
+    },
+    "all_urban_r1_maladaptation_pct": {
+      "mean": 62.3,
+      "sd": 13.8,
+      "ci95": [
+        35.6,
+        85.9
+      ],
+      "min": 22.6,
+      "max": 92.3
+    },
+    "all_urban_r4_residual_danger_pct": {
+      "mean": 35.7,
+      "sd": 15.2,
+      "ci95": [
+        12.9,
+        63.7
+      ],
+      "min": 10.4,
+      "max": 69.6
+    },
+    "low_income_r1_maladaptation_pct": {
+      "mean": 71.0,
+      "sd": 12.3,
+      "ci95": [
+        46.0,
+        91.1
+      ],
+      "min": 31.5,
+      "max": 95.6
+    }
+  },
+  "novlm_crc_and_policy": {
+    "novlm_48h_lobo_crc": [
+      {
+        "alpha": 0.05,
+        "empirical_fn_risk_pct": 0.0,
+        "false_positive_pct": 100.0,
+        "sensor_trigger_pct": 100.0,
+        "mean_safety_margin_c": 14.0
+      },
+      {
+        "alpha": 0.1,
+        "empirical_fn_risk_pct": 1.67,
+        "false_positive_pct": 14.58,
+        "sensor_trigger_pct": 10.0,
+        "mean_safety_margin_c": -2.0
+      },
+      {
+        "alpha": 0.15,
+        "empirical_fn_risk_pct": 1.67,
+        "false_positive_pct": 14.58,
+        "sensor_trigger_pct": 10.0,
+        "mean_safety_margin_c": -2.0
+      },
+      {
+        "alpha": 0.2,
+        "empirical_fn_risk_pct": 1.67,
+        "false_positive_pct": 14.58,
+        "sensor_trigger_pct": 10.0,
+        "mean_safety_margin_c": -2.0
+      },
+      {
+        "alpha": 0.25,
+        "empirical_fn_risk_pct": 1.67,
+        "false_positive_pct": 14.58,
+        "sensor_trigger_pct": 10.0,
+        "mean_safety_margin_c": -2.0
+      },
+      {
+        "alpha": 0.3,
+        "empirical_fn_risk_pct": 1.67,
+        "false_positive_pct": 14.58,
+        "sensor_trigger_pct": 10.0,
+        "mean_safety_margin_c": -2.0
+      }
+    ],
+    "mc500_policy_with_novlm": {
+      "Carbon_Only_Oracle": {
+        "n_draws": 500,
+        "audit_cost_usd": 150.0,
+        "lifted_k_mean": 28.4,
+        "lifted_k_ci95": [
+          10.9,
+          55.5
+        ],
+        "co2_mean": 5.17,
+        "co2_ci95": [
+          4.32,
+          6.14
+        ],
+        "maladapt_pct_mean": 73.5,
+        "maladapt_pct_ci95": [
+          70.19,
+          76.01
+        ]
+      },
+      "Pure_VLM_Heuristic": {
+        "n_draws": 500,
+        "audit_cost_usd": 0.0,
+        "lifted_k_mean": 86.8,
+        "lifted_k_ci95": [
+          46.5,
+          146.0
+        ],
+        "co2_mean": 5.04,
+        "co2_ci95": [
+          4.27,
+          6.05
+        ],
+        "maladapt_pct_mean": 67.71,
+        "maladapt_pct_ci95": [
+          64.03,
+          71.35
+        ]
+      },
+      "Traditional_Full_Audit": {
+        "n_draws": 500,
+        "audit_cost_usd": 1100.0,
+        "lifted_k_mean": 1258.0,
+        "lifted_k_ci95": [
+          925.7,
+          1717.4
+        ],
+        "co2_mean": 1.09,
+        "co2_ci95": [
+          0.65,
+          1.65
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "WholeBldg_Annual_BEM": {
+        "n_draws": 500,
+        "audit_cost_usd": 150.0,
+        "lifted_k_mean": 1510.5,
+        "lifted_k_ci95": [
+          1252.3,
+          1838.3
+        ],
+        "co2_mean": 2.12,
+        "co2_ci95": [
+          1.61,
+          2.77
+        ],
+        "maladapt_pct_mean": 0.91,
+        "maladapt_pct_ci95": [
+          0.36,
+          1.56
+        ]
+      },
+      "Room3D_0Sensor_Physics": {
+        "n_draws": 500,
+        "audit_cost_usd": 120.0,
+        "lifted_k_mean": 1747.7,
+        "lifted_k_ci95": [
+          1461.6,
+          2106.4
+        ],
+        "co2_mean": 1.79,
+        "co2_ci95": [
+          1.38,
+          2.34
+        ],
+        "maladapt_pct_mean": 0.01,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.08
+        ]
+      },
+      "Room3D_48h_NoVLM_CRC": {
+        "n_draws": 500,
+        "audit_cost_usd": 137.0,
+        "lifted_k_mean": 1794.6,
+        "lifted_k_ci95": [
+          1488.3,
+          2161.2
+        ],
+        "co2_mean": 1.76,
+        "co2_ci95": [
+          1.37,
+          2.28
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "Ours_Room3D_VOI_CRC": {
+        "n_draws": 500,
+        "audit_cost_usd": 147.0,
+        "lifted_k_mean": 1783.6,
+        "lifted_k_ci95": [
+          1471.6,
+          2147.5
+        ],
+        "co2_mean": 1.74,
+        "co2_ci95": [
+          1.35,
+          2.25
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "paired_vlm_minus_novlm_k": {
+      "mean": -11.0,
+      "ci95": [
+        -20.2,
+        -2.5
+      ],
+      "prob_vlm_higher_pct": 0.6
+    },
+    "paired_novlm_minus_trad_k": {
+      "mean": 536.6,
+      "ci95": [
+        348.6,
+        823.8
+      ],
+      "prob_positive_pct": 100.0
+    }
+  },
+  "elapsed_sec": 136.8
+}

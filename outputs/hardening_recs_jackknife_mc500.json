@@ -1,0 +1,1647 @@
+{
+  "subgroup_jackknife_ci95": {
+    "All Urban Homes": {
+      "base_danger": {
+        "n": 14415,
+        "est": 92.5,
+        "se": 0.19,
+        "ci95": [
+          92.12,
+          92.88
+        ]
+      },
+      "r1_maladapt": {
+        "n": 14415,
+        "est": 65.3,
+        "se": 0.41,
+        "ci95": [
+          64.5,
+          66.1
+        ]
+      },
+      "r4_danger": {
+        "n": 14415,
+        "est": 31.13,
+        "se": 0.32,
+        "ci95": [
+          30.49,
+          31.76
+        ]
+      }
+    },
+    "Elderly (65+)": {
+      "base_danger": {
+        "n": 4470,
+        "est": 92.91,
+        "se": 0.4,
+        "ci95": [
+          92.13,
+          93.69
+        ]
+      },
+      "r1_maladapt": {
+        "n": 4470,
+        "est": 62.82,
+        "se": 0.9,
+        "ci95": [
+          61.05,
+          64.6
+        ]
+      },
+      "r4_danger": {
+        "n": 4470,
+        "est": 29.22,
+        "se": 0.77,
+        "ci95": [
+          27.71,
+          30.73
+        ]
+      }
+    },
+    "Medical Device": {
+      "base_danger": {
+        "n": 1962,
+        "est": 92.52,
+        "se": 0.67,
+        "ci95": [
+          91.21,
+          93.83
+        ]
+      },
+      "r1_maladapt": {
+        "n": 1962,
+        "est": 64.98,
+        "se": 1.16,
+        "ci95": [
+          62.7,
+          67.25
+        ]
+      },
+      "r4_danger": {
+        "n": 1962,
+        "est": 31.64,
+        "se": 1.39,
+        "ci95": [
+          28.91,
+          34.37
+        ]
+      }
+    },
+    "Low-Income (<$35k)": {
+      "base_danger": {
+        "n": 3740,
+        "est": 94.59,
+        "se": 0.42,
+        "ci95": [
+          93.76,
+          95.41
+        ]
+      },
+      "r1_maladapt": {
+        "n": 3740,
+        "est": 74.25,
+        "se": 0.82,
+        "ci95": [
+          72.64,
+          75.86
+        ]
+      },
+      "r4_danger": {
+        "n": 3740,
+        "est": 43.02,
+        "se": 0.96,
+        "ci95": [
+          41.14,
+          44.91
+        ]
+      }
+    },
+    "Black Households": {
+      "base_danger": {
+        "n": 1411,
+        "est": 97.23,
+        "se": 0.44,
+        "ci95": [
+          96.36,
+          98.09
+        ]
+      },
+      "r1_maladapt": {
+        "n": 1411,
+        "est": 72.91,
+        "se": 1.29,
+        "ci95": [
+          70.39,
+          75.43
+        ]
+      },
+      "r4_danger": {
+        "n": 1411,
+        "est": 33.35,
+        "se": 1.33,
+        "ci95": [
+          30.76,
+          35.95
+        ]
+      }
+    },
+    "Hispanic Households": {
+      "base_danger": {
+        "n": 1443,
+        "est": 94.89,
+        "se": 0.58,
+        "ci95": [
+          93.75,
+          96.03
+        ]
+      },
+      "r1_maladapt": {
+        "n": 1443,
+        "est": 60.54,
+        "se": 1.49,
+        "ci95": [
+          57.62,
+          63.46
+        ]
+      },
+      "r4_danger": {
+        "n": 1443,
+        "est": 49.74,
+        "se": 1.17,
+        "ci95": [
+          47.44,
+          52.03
+        ]
+      }
+    },
+    "Recent Power Outage": {
+      "base_danger": {
+        "n": 2305,
+        "est": 91.94,
+        "se": 0.59,
+        "ci95": [
+          90.78,
+          93.1
+        ]
+      },
+      "r1_maladapt": {
+        "n": 2305,
+        "est": 67.87,
+        "se": 1.05,
+        "ci95": [
+          65.82,
+          69.92
+        ]
+      },
+      "r4_danger": {
+        "n": 2305,
+        "est": 32.93,
+        "se": 1.21,
+        "ci95": [
+          30.55,
+          35.31
+        ]
+      }
+    },
+    "Urban Mobile Homes": {
+      "base_danger": {
+        "n": 439,
+        "est": 91.94,
+        "se": 1.29,
+        "ci95": [
+          89.4,
+          94.47
+        ]
+      },
+      "r1_maladapt": {
+        "n": 439,
+        "est": 96.01,
+        "se": 1.05,
+        "ci95": [
+          93.96,
+          98.07
+        ]
+      },
+      "r4_danger": {
+        "n": 439,
+        "est": 77.6,
+        "se": 2.18,
+        "ci95": [
+          73.33,
+          81.87
+        ]
+      }
+    },
+    "Multifamily 5+": {
+      "base_danger": {
+        "n": 2355,
+        "est": 91.93,
+        "se": 0.49,
+        "ci95": [
+          90.98,
+          92.88
+        ]
+      },
+      "r1_maladapt": {
+        "n": 2355,
+        "est": 75.9,
+        "se": 1.01,
+        "ci95": [
+          73.92,
+          77.88
+        ]
+      },
+      "r4_danger": {
+        "n": 2355,
+        "est": 41.31,
+        "se": 0.87,
+        "ci95": [
+          39.6,
+          43.01
+        ]
+      }
+    },
+    "Single-Family": {
+      "base_danger": {
+        "n": 9036,
+        "est": 92.61,
+        "se": 0.26,
+        "ci95": [
+          92.1,
+          93.11
+        ]
+      },
+      "r1_maladapt": {
+        "n": 9036,
+        "est": 57.7,
+        "se": 0.51,
+        "ci95": [
+          56.7,
+          58.71
+        ]
+      },
+      "r4_danger": {
+        "n": 9036,
+        "est": 23.0,
+        "se": 0.45,
+        "ci95": [
+          22.11,
+          23.88
+        ]
+      }
+    }
+  },
+  "n_eia_reliable_states": 47,
+  "top_eia_reliable_equity_gap_states": [
+    {
+      "state": "Louisiana",
+      "n_a": 76,
+      "n_b": 149,
+      "diff_pp": 39.29,
+      "se_pp": 6.6,
+      "ci95": [
+        26.35,
+        52.23
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Oklahoma",
+      "n_a": 56,
+      "n_b": 106,
+      "diff_pp": 36.23,
+      "se_pp": 6.63,
+      "ci95": [
+        23.24,
+        49.23
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Mississippi",
+      "n_a": 38,
+      "n_b": 46,
+      "diff_pp": 35.92,
+      "se_pp": 9.69,
+      "ci95": [
+        16.93,
+        54.91
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Arizona",
+      "n_a": 107,
+      "n_b": 342,
+      "diff_pp": 33.51,
+      "se_pp": 5.16,
+      "ci95": [
+        23.39,
+        43.62
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "New Mexico",
+      "n_a": 47,
+      "n_b": 100,
+      "diff_pp": 33.15,
+      "se_pp": 9.17,
+      "ci95": [
+        15.17,
+        51.12
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Hawaii",
+      "n_a": 51,
+      "n_b": 214,
+      "diff_pp": 24.09,
+      "se_pp": 6.04,
+      "ci95": [
+        12.25,
+        35.92
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Kentucky",
+      "n_a": 75,
+      "n_b": 189,
+      "diff_pp": 24.03,
+      "se_pp": 6.6,
+      "ci95": [
+        11.09,
+        36.98
+      ],
+      "eia_reliable": true
+    },
+    {
+      "state": "Alabama",
+      "n_a": 53,
+      "n_b": 89,
+      "diff_pp": 23.18,
+      "se_pp": 8.1,
+      "ci95": [
+        7.31,
+        39.05
+      ],
+      "eia_reliable": true
+    }
+  ],
+  "state_jackknife_ci95": {
+    "Alabama": {
+      "r1_maladapt": {
+        "n": 142,
+        "est": 58.47,
+        "se": 4.13,
+        "ci95": [
+          50.37,
+          66.56
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 53,
+        "n_b": 89,
+        "diff_pp": 23.18,
+        "se_pp": 8.1,
+        "ci95": [
+          7.31,
+          39.05
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Alaska": {
+      "r1_maladapt": {
+        "n": 218,
+        "est": 98.68,
+        "se": 0.75,
+        "ci95": [
+          97.21,
+          100.0
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 43,
+        "n_b": 175,
+        "diff_pp": -0.92,
+        "se_pp": 2.25,
+        "ci95": [
+          -5.33,
+          3.49
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Arizona": {
+      "r1_maladapt": {
+        "n": 449,
+        "est": 28.27,
+        "se": 2.14,
+        "ci95": [
+          24.07,
+          32.47
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 107,
+        "n_b": 342,
+        "diff_pp": 33.51,
+        "se_pp": 5.16,
+        "ci95": [
+          23.39,
+          43.62
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Arkansas": {
+      "r1_maladapt": {
+        "n": 167,
+        "est": 68.12,
+        "se": 3.07,
+        "ci95": [
+          62.1,
+          74.14
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 69,
+        "n_b": 98,
+        "diff_pp": 18.52,
+        "se_pp": 7.49,
+        "ci95": [
+          3.84,
+          33.2
+        ],
+        "eia_reliable": true
+      }
+    },
+    "California": {
+      "r1_maladapt": {
+        "n": 1096,
+        "est": 55.72,
+        "se": 1.7,
+        "ci95": [
+          52.39,
+          59.05
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 269,
+        "n_b": 827,
+        "diff_pp": 13.39,
+        "se_pp": 3.43,
+        "ci95": [
+          6.66,
+          20.11
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Colorado": {
+      "r1_maladapt": {
+        "n": 313,
+        "est": 75.01,
+        "se": 2.4,
+        "ci95": [
+          70.3,
+          79.72
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 76,
+        "n_b": 237,
+        "diff_pp": 15.44,
+        "se_pp": 5.87,
+        "ci95": [
+          3.94,
+          26.95
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Connecticut": {
+      "r1_maladapt": {
+        "n": 247,
+        "est": 81.91,
+        "se": 2.62,
+        "ci95": [
+          76.78,
+          87.03
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 65,
+        "n_b": 182,
+        "diff_pp": 15.85,
+        "se_pp": 4.77,
+        "ci95": [
+          6.5,
+          25.19
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Delaware": {
+      "r1_maladapt": {
+        "n": 108,
+        "est": 86.26,
+        "se": 3.38,
+        "ci95": [
+          79.64,
+          92.87
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 31,
+        "n_b": 77,
+        "diff_pp": 2.84,
+        "se_pp": 7.02,
+        "ci95": [
+          -10.93,
+          16.61
+        ],
+        "eia_reliable": true
+      }
+    },
+    "District of Columbia": {
+      "r1_maladapt": {
+        "n": 221,
+        "est": 69.98,
+        "se": 3.48,
+        "ci95": [
+          63.16,
+          76.81
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 54,
+        "n_b": 167,
+        "diff_pp": 13.79,
+        "se_pp": 7.05,
+        "ci95": [
+          -0.02,
+          27.6
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Florida": {
+      "r1_maladapt": {
+        "n": 579,
+        "est": 35.96,
+        "se": 2.22,
+        "ci95": [
+          31.61,
+          40.3
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 156,
+        "n_b": 423,
+        "diff_pp": 22.45,
+        "se_pp": 4.12,
+        "ci95": [
+          14.38,
+          30.53
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Georgia": {
+      "r1_maladapt": {
+        "n": 308,
+        "est": 76.97,
+        "se": 2.57,
+        "ci95": [
+          71.93,
+          82.0
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 89,
+        "n_b": 219,
+        "diff_pp": 3.13,
+        "se_pp": 6.08,
+        "ci95": [
+          -8.78,
+          15.05
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Hawaii": {
+      "r1_maladapt": {
+        "n": 265,
+        "est": 63.57,
+        "se": 2.77,
+        "ci95": [
+          58.14,
+          69.0
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 51,
+        "n_b": 214,
+        "diff_pp": 24.09,
+        "se_pp": 6.04,
+        "ci95": [
+          12.25,
+          35.92
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Idaho": {
+      "r1_maladapt": {
+        "n": 197,
+        "est": 75.13,
+        "se": 2.96,
+        "ci95": [
+          69.34,
+          80.92
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 56,
+        "n_b": 141,
+        "diff_pp": 12.76,
+        "se_pp": 6.18,
+        "ci95": [
+          0.65,
+          24.88
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Illinois": {
+      "r1_maladapt": {
+        "n": 460,
+        "est": 67.03,
+        "se": 2.13,
+        "ci95": [
+          62.86,
+          71.19
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 109,
+        "n_b": 351,
+        "diff_pp": 14.88,
+        "se_pp": 5.1,
+        "ci95": [
+          4.88,
+          24.87
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Indiana": {
+      "r1_maladapt": {
+        "n": 290,
+        "est": 71.17,
+        "se": 3.06,
+        "ci95": [
+          65.18,
+          77.16
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 94,
+        "n_b": 196,
+        "diff_pp": 7.71,
+        "se_pp": 6.0,
+        "ci95": [
+          -4.04,
+          19.47
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Iowa": {
+      "r1_maladapt": {
+        "n": 193,
+        "est": 76.59,
+        "se": 3.04,
+        "ci95": [
+          70.62,
+          82.55
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 50,
+        "n_b": 143,
+        "diff_pp": 18.98,
+        "se_pp": 5.88,
+        "ci95": [
+          7.44,
+          30.51
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Kansas": {
+      "r1_maladapt": {
+        "n": 157,
+        "est": 87.04,
+        "se": 2.53,
+        "ci95": [
+          82.08,
+          91.99
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 49,
+        "n_b": 108,
+        "diff_pp": 5.25,
+        "se_pp": 4.98,
+        "ci95": [
+          -4.51,
+          15.01
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Kentucky": {
+      "r1_maladapt": {
+        "n": 264,
+        "est": 65.08,
+        "se": 2.97,
+        "ci95": [
+          59.25,
+          70.9
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 75,
+        "n_b": 189,
+        "diff_pp": 24.03,
+        "se_pp": 6.6,
+        "ci95": [
+          11.09,
+          36.98
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Louisiana": {
+      "r1_maladapt": {
+        "n": 225,
+        "est": 51.97,
+        "se": 3.54,
+        "ci95": [
+          45.04,
+          58.9
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 76,
+        "n_b": 149,
+        "diff_pp": 39.29,
+        "se_pp": 6.6,
+        "ci95": [
+          26.35,
+          52.23
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Maine": {
+      "r1_maladapt": {
+        "n": 90,
+        "est": 89.09,
+        "se": 3.02,
+        "ci95": [
+          83.17,
+          95.01
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 29,
+        "n_b": 61,
+        "diff_pp": 17.46,
+        "se_pp": 4.86,
+        "ci95": [
+          7.93,
+          26.99
+        ],
+        "eia_reliable": false
+      }
+    },
+    "Maryland": {
+      "r1_maladapt": {
+        "n": 313,
+        "est": 77.57,
+        "se": 1.87,
+        "ci95": [
+          73.91,
+          81.23
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 62,
+        "n_b": 251,
+        "diff_pp": 9.27,
+        "se_pp": 5.12,
+        "ci95": [
+          -0.76,
+          19.3
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Massachusetts": {
+      "r1_maladapt": {
+        "n": 492,
+        "est": 87.01,
+        "se": 1.59,
+        "ci95": [
+          83.88,
+          90.13
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 85,
+        "n_b": 407,
+        "diff_pp": 6.52,
+        "se_pp": 3.2,
+        "ci95": [
+          0.24,
+          12.79
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Michigan": {
+      "r1_maladapt": {
+        "n": 294,
+        "est": 64.96,
+        "se": 3.18,
+        "ci95": [
+          58.73,
+          71.19
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 73,
+        "n_b": 221,
+        "diff_pp": 11.67,
+        "se_pp": 7.11,
+        "ci95": [
+          -2.27,
+          25.61
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Minnesota": {
+      "r1_maladapt": {
+        "n": 227,
+        "est": 78.28,
+        "se": 3.03,
+        "ci95": [
+          72.34,
+          84.22
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 49,
+        "n_b": 178,
+        "diff_pp": 0.52,
+        "se_pp": 7.16,
+        "ci95": [
+          -13.51,
+          14.55
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Mississippi": {
+      "r1_maladapt": {
+        "n": 84,
+        "est": 52.88,
+        "se": 5.75,
+        "ci95": [
+          41.61,
+          64.15
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 38,
+        "n_b": 46,
+        "diff_pp": 35.92,
+        "se_pp": 9.69,
+        "ci95": [
+          16.93,
+          54.91
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Missouri": {
+      "r1_maladapt": {
+        "n": 214,
+        "est": 77.02,
+        "se": 3.25,
+        "ci95": [
+          70.66,
+          83.38
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 54,
+        "n_b": 160,
+        "diff_pp": 9.14,
+        "se_pp": 7.71,
+        "ci95": [
+          -5.98,
+          24.26
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Montana": {
+      "r1_maladapt": {
+        "n": 113,
+        "est": 86.28,
+        "se": 2.8,
+        "ci95": [
+          80.79,
+          91.77
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 35,
+        "n_b": 78,
+        "diff_pp": 17.85,
+        "se_pp": 5.1,
+        "ci95": [
+          7.85,
+          27.85
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Nebraska": {
+      "r1_maladapt": {
+        "n": 147,
+        "est": 68.76,
+        "se": 3.96,
+        "ci95": [
+          61.0,
+          76.53
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 37,
+        "n_b": 110,
+        "diff_pp": 12.31,
+        "se_pp": 8.95,
+        "ci95": [
+          -5.23,
+          29.84
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Nevada": {
+      "r1_maladapt": {
+        "n": 214,
+        "est": 43.28,
+        "se": 3.56,
+        "ci95": [
+          36.31,
+          50.25
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 54,
+        "n_b": 160,
+        "diff_pp": 16.07,
+        "se_pp": 8.54,
+        "ci95": [
+          -0.67,
+          32.8
+        ],
+        "eia_reliable": true
+      }
+    },
+    "New Hampshire": {
+      "r1_maladapt": {
+        "n": 111,
+        "est": 87.64,
+        "se": 3.45,
+        "ci95": [
+          80.87,
+          94.41
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 25,
+        "n_b": 86,
+        "diff_pp": -3.99,
+        "se_pp": 9.64,
+        "ci95": [
+          -22.9,
+          14.91
+        ],
+        "eia_reliable": false
+      }
+    },
+    "New Jersey": {
+      "r1_maladapt": {
+        "n": 432,
+        "est": 84.26,
+        "se": 1.91,
+        "ci95": [
+          80.51,
+          88.01
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 84,
+        "n_b": 348,
+        "diff_pp": 10.63,
+        "se_pp": 3.75,
+        "ci95": [
+          3.28,
+          17.97
+        ],
+        "eia_reliable": true
+      }
+    },
+    "New Mexico": {
+      "r1_maladapt": {
+        "n": 147,
+        "est": 38.48,
+        "se": 4.38,
+        "ci95": [
+          29.9,
+          47.07
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 47,
+        "n_b": 100,
+        "diff_pp": 33.15,
+        "se_pp": 9.17,
+        "ci95": [
+          15.17,
+          51.12
+        ],
+        "eia_reliable": true
+      }
+    },
+    "New York": {
+      "r1_maladapt": {
+        "n": 752,
+        "est": 85.28,
+        "se": 1.48,
+        "ci95": [
+          82.38,
+          88.18
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 175,
+        "n_b": 577,
+        "diff_pp": 4.31,
+        "se_pp": 2.91,
+        "ci95": [
+          -1.39,
+          10.0
+        ],
+        "eia_reliable": true
+      }
+    },
+    "North Carolina": {
+      "r1_maladapt": {
+        "n": 343,
+        "est": 77.76,
+        "se": 2.03,
+        "ci95": [
+          73.78,
+          81.73
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 92,
+        "n_b": 251,
+        "diff_pp": 6.12,
+        "se_pp": 5.16,
+        "ci95": [
+          -3.99,
+          16.22
+        ],
+        "eia_reliable": true
+      }
+    },
+    "North Dakota": {
+      "r1_maladapt": {
+        "n": 210,
+        "est": 72.41,
+        "se": 3.49,
+        "ci95": [
+          65.57,
+          79.25
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 61,
+        "n_b": 149,
+        "diff_pp": 5.2,
+        "se_pp": 7.41,
+        "ci95": [
+          -9.32,
+          19.72
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Ohio": {
+      "r1_maladapt": {
+        "n": 262,
+        "est": 65.62,
+        "se": 2.95,
+        "ci95": [
+          59.83,
+          71.41
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 77,
+        "n_b": 185,
+        "diff_pp": 16.67,
+        "se_pp": 5.99,
+        "ci95": [
+          4.93,
+          28.41
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Oklahoma": {
+      "r1_maladapt": {
+        "n": 162,
+        "est": 63.03,
+        "se": 3.52,
+        "ci95": [
+          56.13,
+          69.93
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 56,
+        "n_b": 106,
+        "diff_pp": 36.23,
+        "se_pp": 6.63,
+        "ci95": [
+          23.24,
+          49.23
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Oregon": {
+      "r1_maladapt": {
+        "n": 257,
+        "est": 99.22,
+        "se": 0.56,
+        "ci95": [
+          98.13,
+          100.0
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 69,
+        "n_b": 188,
+        "diff_pp": -0.51,
+        "se_pp": 1.33,
+        "ci95": [
+          -3.11,
+          2.09
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Pennsylvania": {
+      "r1_maladapt": {
+        "n": 474,
+        "est": 64.69,
+        "se": 2.36,
+        "ci95": [
+          60.05,
+          69.32
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 112,
+        "n_b": 362,
+        "diff_pp": 10.46,
+        "se_pp": 4.95,
+        "ci95": [
+          0.76,
+          20.17
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Rhode Island": {
+      "r1_maladapt": {
+        "n": 169,
+        "est": 85.12,
+        "se": 2.57,
+        "ci95": [
+          80.08,
+          90.16
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 42,
+        "n_b": 127,
+        "diff_pp": 2.48,
+        "se_pp": 6.27,
+        "ci95": [
+          -9.8,
+          14.76
+        ],
+        "eia_reliable": true
+      }
+    },
+    "South Carolina": {
+      "r1_maladapt": {
+        "n": 224,
+        "est": 72.61,
+        "se": 2.95,
+        "ci95": [
+          66.82,
+          78.4
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 71,
+        "n_b": 153,
+        "diff_pp": 12.12,
+        "se_pp": 6.75,
+        "ci95": [
+          -1.11,
+          25.35
+        ],
+        "eia_reliable": true
+      }
+    },
+    "South Dakota": {
+      "r1_maladapt": {
+        "n": 117,
+        "est": 83.84,
+        "se": 3.27,
+        "ci95": [
+          77.43,
+          90.26
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 26,
+        "n_b": 91,
+        "diff_pp": 7.09,
+        "se_pp": 7.29,
+        "ci95": [
+          -7.21,
+          21.38
+        ],
+        "eia_reliable": false
+      }
+    },
+    "Tennessee": {
+      "r1_maladapt": {
+        "n": 343,
+        "est": 70.32,
+        "se": 2.85,
+        "ci95": [
+          64.74,
+          75.9
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 98,
+        "n_b": 245,
+        "diff_pp": 12.97,
+        "se_pp": 5.36,
+        "ci95": [
+          2.46,
+          23.48
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Texas": {
+      "r1_maladapt": {
+        "n": 833,
+        "est": 39.0,
+        "se": 1.64,
+        "ci95": [
+          35.78,
+          42.22
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 250,
+        "n_b": 583,
+        "diff_pp": 22.53,
+        "se_pp": 4.44,
+        "ci95": [
+          13.82,
+          31.23
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Utah": {
+      "r1_maladapt": {
+        "n": 169,
+        "est": 49.46,
+        "se": 3.77,
+        "ci95": [
+          42.07,
+          56.86
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 32,
+        "n_b": 137,
+        "diff_pp": 20.48,
+        "se_pp": 10.47,
+        "ci95": [
+          -0.04,
+          41.01
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Vermont": {
+      "r1_maladapt": {
+        "n": 103,
+        "est": 91.19,
+        "se": 2.86,
+        "ci95": [
+          85.59,
+          96.79
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 28,
+        "n_b": 75,
+        "diff_pp": 2.02,
+        "se_pp": 6.55,
+        "ci95": [
+          -10.83,
+          14.86
+        ],
+        "eia_reliable": false
+      }
+    },
+    "Virginia": {
+      "r1_maladapt": {
+        "n": 335,
+        "est": 79.25,
+        "se": 2.22,
+        "ci95": [
+          74.89,
+          83.61
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 60,
+        "n_b": 275,
+        "diff_pp": 6.53,
+        "se_pp": 4.96,
+        "ci95": [
+          -3.19,
+          16.24
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Washington": {
+      "r1_maladapt": {
+        "n": 384,
+        "est": 96.91,
+        "se": 0.8,
+        "ci95": [
+          95.34,
+          98.48
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 92,
+        "n_b": 292,
+        "diff_pp": -1.08,
+        "se_pp": 2.19,
+        "ci95": [
+          -5.36,
+          3.21
+        ],
+        "eia_reliable": true
+      }
+    },
+    "West Virginia": {
+      "r1_maladapt": {
+        "n": 114,
+        "est": 76.87,
+        "se": 3.63,
+        "ci95": [
+          69.75,
+          83.99
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 45,
+        "n_b": 69,
+        "diff_pp": -4.55,
+        "se_pp": 9.2,
+        "ci95": [
+          -22.59,
+          13.49
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Wisconsin": {
+      "r1_maladapt": {
+        "n": 250,
+        "est": 79.8,
+        "se": 2.78,
+        "ci95": [
+          74.35,
+          85.24
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 67,
+        "n_b": 183,
+        "diff_pp": 12.19,
+        "se_pp": 5.82,
+        "ci95": [
+          0.78,
+          23.6
+        ],
+        "eia_reliable": true
+      }
+    },
+    "Wyoming": {
+      "r1_maladapt": {
+        "n": 137,
+        "est": 78.06,
+        "se": 3.34,
+        "ci95": [
+          71.51,
+          84.62
+        ]
+      },
+      "equity_maladapt_gap": {
+        "n_a": 43,
+        "n_b": 94,
+        "diff_pp": 8.16,
+        "se_pp": 8.04,
+        "ci95": [
+          -7.59,
+          23.91
+        ],
+        "eia_reliable": true
+      }
+    }
+  },
+  "mc500_policy": {
+    "n_draws": 500,
+    "regimes": {
+      "Carbon_Only_Oracle": {
+        "n_draws": 500,
+        "lifted_k_mean": 28.4,
+        "lifted_k_ci95": [
+          10.9,
+          55.5
+        ],
+        "co2_mean": 5.17,
+        "co2_ci95": [
+          4.32,
+          6.14
+        ],
+        "maladapt_pct_mean": 73.5,
+        "maladapt_pct_ci95": [
+          70.19,
+          76.01
+        ]
+      },
+      "Pure_VLM_Heuristic": {
+        "n_draws": 500,
+        "lifted_k_mean": 86.8,
+        "lifted_k_ci95": [
+          46.5,
+          146.0
+        ],
+        "co2_mean": 5.04,
+        "co2_ci95": [
+          4.27,
+          6.05
+        ],
+        "maladapt_pct_mean": 67.71,
+        "maladapt_pct_ci95": [
+          64.03,
+          71.35
+        ]
+      },
+      "Traditional_Full_Audit": {
+        "n_draws": 500,
+        "lifted_k_mean": 1258.0,
+        "lifted_k_ci95": [
+          925.7,
+          1717.4
+        ],
+        "co2_mean": 1.09,
+        "co2_ci95": [
+          0.65,
+          1.65
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "WholeBldg_Annual_BEM": {
+        "n_draws": 500,
+        "lifted_k_mean": 1510.5,
+        "lifted_k_ci95": [
+          1252.3,
+          1838.3
+        ],
+        "co2_mean": 2.12,
+        "co2_ci95": [
+          1.61,
+          2.77
+        ],
+        "maladapt_pct_mean": 0.91,
+        "maladapt_pct_ci95": [
+          0.36,
+          1.56
+        ]
+      },
+      "Room3D_0Sensor_Physics": {
+        "n_draws": 500,
+        "lifted_k_mean": 1747.7,
+        "lifted_k_ci95": [
+          1461.6,
+          2106.4
+        ],
+        "co2_mean": 1.79,
+        "co2_ci95": [
+          1.38,
+          2.34
+        ],
+        "maladapt_pct_mean": 0.01,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.08
+        ]
+      },
+      "Ours_Room3D_VOI_CRC": {
+        "n_draws": 500,
+        "lifted_k_mean": 1783.6,
+        "lifted_k_ci95": [
+          1471.6,
+          2147.5
+        ],
+        "co2_mean": 1.74,
+        "co2_ci95": [
+          1.35,
+          2.25
+        ],
+        "maladapt_pct_mean": 0.0,
+        "maladapt_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "paired_incremental_48h_vs_0sensor_k": {
+      "mean": 35.8,
+      "ci95": [
+        -16.2,
+        93.2
+      ],
+      "prob_positive_pct": 89.8
+    },
+    "paired_incremental_ours_vs_trad_k": {
+      "mean": 525.6,
+      "ci95": [
+        342.2,
+        807.9
+      ],
+      "prob_positive_pct": 100.0
+    }
+  },
+  "elapsed_sec": 10.0
+}

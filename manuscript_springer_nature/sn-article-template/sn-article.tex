@@ -1,0 +1,283 @@
+%Version 3.1 December 2024
+% Official Springer Nature LaTeX Template configured for Nature Cities (sn-nature)
+
+\documentclass[lineno,pdflatex,sn-nature]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{listings}%
+
+\raggedbottom
+\unnumbered
+
+\begin{document}
+
+\title[Carbon-focused retrofits can exacerbate urban heat risks]{Carbon-focused building retrofits can exacerbate urban heat risks during compound heatwaves and blackouts}
+
+\author[1]{\fnm{Deli} \sur{Liu}}
+\author*[1]{\fnm{Xiaoping} \sur{Zhou}}\email{zhouxiaoping@bucea.edu.cn}
+\author[1]{\fnm{Yu} \sur{Li}}
+
+\affil[1]{\orgname{Beijing University of Civil Engineering and Architecture}, \orgaddress{\city{Beijing}, \postcode{100044}, \country{China}}}
+
+\abstract{Cities are retrofitting buildings to cut carbon emissions while facing intensifying heatwaves and power blackouts. When air conditioning fails, airtight envelopes optimized only for annual energy savings can either buffer outdoor heat or trap indoor gains, depending on climate and building form. Here we combine 15,384 real field measurements from 230 free-running buildings in 50 cities, room-level simulations of 12 real building models across five climates, a weighted stock model of 14,415 U.S. urban households, and standardized residential prototypes across 25 global megacities. We also evaluate a closed-loop physics and vision-language auditing workflow with 48-hour indoor sensing and conformal risk control. Field measurements and simulations reveal a physical tipping threshold where outward heat flow makes carbon-only air sealing maladaptive in 85\% of modeled building scenarios. In weighted U.S. stock scenarios, maladaptation reaches 65.3\% of urban homes and concentrates in low-income southern states, whereas co-optimized retrofits eliminate maladaptation and protect 41.8\% more homes per \$10 billion than traditional audits. Globally, passive retrofits protect temperate Northern cities, while Global South megacities still face 2.5 times higher residual dangerous heat exposure.}
+
+\keywords{Urban heatwaves, Building decarbonization, Thermal resilience, Maladaptation, Vision-language models, Conformal risk control, Environmental justice}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Cities sit at the intersection of two accelerating climate imperatives: rapid decarbonization of existing building stocks and protection of urban residents from dangerous extreme heat~\cite{langevin2019assessing,langevin2021grid,camarasa2022global,creutzig2022demand,mora2017global,stone2021compound}. Compound heatwave and electrical grid blackout events pose an acute public-health threat because mechanical air conditioning fails precisely when urban heat island (UHI) amplification and urban morphology elevate nighttime temperatures~\cite{oke1982energetic,li2020density,liao2025standardized,feng2022tropical,stone2023how,sailor2019overheating}. As global warming pushes cities from 1.5~$^\circ$C toward 2.0~$^\circ$C, residential cooling demand and cooling inequalities are projected to surge sharply~\cite{miranda2023change,falchetta2024inequalities}. In the U.S. Energy Information Administration (EIA) 2020 Residential Energy Consumption Survey (RECS)~\cite{eia2023recs}, 16.77 million urban households (16.7\%) experienced a power outage in the prior year, 89.0\% lacked backup power, 13.22 million relied on electric medical devices, and 7.59 million vulnerable households (elderly, low-income, or medically dependent) experienced an outage without backup generation.
+
+Municipal retrofit subsidies and automated urban Building Energy Modeling (UBEM) pipelines typically optimize annual energy use intensity (EUI) and operational CO$_2$ abatement~\cite{goldstein2020carbon,garimella2022realistic,hong2020ten,ye2025comfort}. Prior building-science studies have documented both synergies and conflicts between energy efficiency and passive heat survivability: while enhanced insulation and airtightness can buffer extreme outdoor heat in hot desert climates such as Phoenix or Houston~\cite{baniassadi2018synergies}, winter-oriented sealing can trap internal and solar gains during milder or humid blackouts~\cite{sailor2019overheating,wei2025urban,fu2025photoluminescent,wang2025synergistic}. Yet three fundamental gaps remain unresolved:
+\begin{enumerate}
+  \item \textbf{Lack of a generalizable physical tipping criterion validated by real measurements.} Existing studies rely primarily on city-specific simulations without establishing a quantitative physical boundary explaining when carbon-focused retrofits flip from passive synergy to overheating maladaptation, or validating that thermal-flow reversal against large-scale field measurements of free-running buildings~\cite{foldvary2018development}.
+  \item \textbf{Spatial blindness, transient equifinality, and open-loop AI failure.} Whole-building single-zone models average away intra-building micro-hotspots (top-floor, west-facing, single-sided rooms), while annual utility bills carry negligible Fisher information about effective internal thermal mass ($C_m$) or night-flush ventilation~\cite{beven2001equifinality,chong2021occupancy}. Existing urban Industry Foundation Classes (IFC) files routinely lack room objects (\texttt{IfcSpace}), story hierarchies, and thermal tags~\cite{volk2014building,beetz2016schependomlaan}, and querying vision-language models (VLMs) open-loop without physics feedback triggers shortcut learning and non-compliant energy predictions~\cite{wang2023scientific,farquhar2024detecting,messeri2024illusions,geirhos2020shortcut,rudin2019stop,kapoor2023leakage}.
+  \item \textbf{Unquantified social, budgetary, and global North--South inequities.} It remains unclear how decarbonization-induced overheating distributes across income and housing groups at national scale with proper survey-design uncertainty, how municipal retrofit budgets trade off audit cost against resilience and carbon abatement, and where evaluated passive retrofit packages reach physical limits across global climates.
+\end{enumerate}
+
+Here we address these gaps across four linked analytical scales. First, we validate the indoor--outdoor thermal-flow reversal on 15,384 real field measurements across 230 free-running buildings in 50 global cities from the ASHRAE Global Thermal Comfort Database~II~\cite{foldvary2018development}, and derive a closed-form physical tipping criterion tested on 60 multi-zone EnergyPlus 26.2 blackout scenarios (12 independent real IFC buildings, 822 recovered rooms)~\cite{crawley2001energyplus}. Second, we propagate this physics across all 14,415 eligible U.S. urban households in RECS 2020 (100.44 million weighted homes) using official 60-replicate EIA jackknife variance estimation and a +2.0~$^\circ$C warming stress test. Third, we evaluate standardized residential prototypes across 25 global megacities on six continents. Fourth, we benchmark a closed-loop physics-grounded VLM auditing workflow~\cite{karniadakis2021physics,kapteyn2021probabilistic} with explicit non-VLM ablation controls, cross-family local VLM scaling (7B, 11B, 32B), mathematically strict leave-one-building-out (LOBO) conformal risk control~\cite{lei2018distribution,angelopoulos2024crc}, and a 500-draw joint Monte Carlo \$10 billion municipal budget analysis.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{External field validation and physical tipping criterion}
+To test whether real free-running buildings exhibit the indoor--outdoor temperature reversal that distinguishes passive heat trapping from heat buffering, we analyzed v2.1.0 of the ASHRAE Global Thermal Comfort Database~II~\cite{foldvary2018development} (UC Berkeley Center for the Built Environment). Filtering for naturally ventilated (free-running) buildings under warm outdoor conditions ($T_{\text{out}} \in [22, 42]~^\circ$C) with valid paired indoor air temperature ($T_{\text{in}}$) and outdoor temperature yielded $n = 15,384$ field observations across 230 building IDs in 50 global cities. To guard against field-provenance and metadata artifacts, we explicitly audited the outdoor-temperature source and building-ID status: 92.9\% ($n = 14,295$, 219 buildings) use direct study-reported outdoor temperature (\texttt{t\_out}), 7.1\% ($n = 1,089$) use ISD daily-mean fallback (\texttt{t\_out\_isd}), and 176 of 230 building IDs ($n = 9,422$, 61.2\%) are verified non-inferred physical buildings (\texttt{building\_id\_inf = no}). We quantified uncertainty in the empirical dataset crossover $T_{\text{crit}}$ via 1,000-resample building-cluster bootstrapping (resampling whole buildings rather than individual observations), tested sensitivity on direct-\texttt{t\_out} and verified-building subsets, stratified by building typology (multifamily housing, office, classroom), and evaluated cross-city transferability via 50-city leave-one-city-out (LOCO) cross-validation. Note that ASHRAE DB~II validates the free-running indoor--outdoor thermal-flow reversal across climates rather than direct pre-/post-retrofit blackout experiments.
+
+To formalize the physical tipping threshold governing carbon-focused retrofits during a 72-hour blackout $[0, \tau]$, consider the transient two-node zone energy balance:
+\begin{equation}
+  C_m \frac{dT_m}{dt} + C_a \frac{dT_{\text{in}}}{dt} = H(t)\,\big(T_{\text{out}}(t) - T_{\text{in}}(t)\big) + Q_{\text{sol}}(t) + Q_{\text{int}}(t),
+\end{equation}
+where $C_m$ and $C_a$ are thermal-mass and air heat capacities, $H(t)$ is the total envelope conductance plus infiltration/ventilation heat-transfer coefficient, and $Q_{\text{sol}}(t), Q_{\text{int}}(t) \ge 0$ are solar and internal heat gains. Integrating over $[0, \tau]$ yields the exact 72-hour net envelope heat-flux balance:
+\begin{equation}
+  \bar{H}\big(\bar{T}_{\text{in}} - \bar{T}_{\text{out}}\big) = \bar{Q}_{\text{sol}} + \bar{Q}_{\text{int}} - \frac{\Delta E_{\text{stored}}}{\tau} - \mathrm{Cov}\!\big(H(t),\,T_{\text{in}}(t)-T_{\text{out}}(t)\big),
+\end{equation}
+where $\Delta E_{\text{stored}} = C_m(T_m(\tau)-T_m(0)) + C_a(T_{\text{in}}(\tau)-T_{\text{in}}(0))$ is transient thermal-mass charging from the pre-cooled air-conditioned state ($T(0) \approx 24.5~^\circ$C). Although $\bar{Q}_{\text{sol}} + \bar{Q}_{\text{int}} > 0$ makes simple steady-state $\bar{T}_{\text{in}} > \bar{T}_{\text{out}}$, during an extreme heatwave blackout the transient thermal-mass charging rate $\Delta E_{\text{stored}}/\tau$ plus diurnal night-flush covariance can exceed $\bar{Q}_{\text{sol}} + \bar{Q}_{\text{int}}$, causing the 72-hour net outward thermal potential $\Delta \bar{T}_{\text{outward}} = \bar{T}_{\text{in}} - \bar{T}_{\text{out}}$ to turn negative (net inward heat flow). When $\Delta \bar{T}_{\text{outward}} > 0$, reducing $\bar{H}$ via carbon-oriented air sealing and wall insulation (\texttt{R1}) impedes outward heat rejection and elevates Peak HI (maladaptation). When $\Delta \bar{T}_{\text{outward}} < 0$, reducing $\bar{H}$ slows inward heat charging and lowers Peak HI (passive synergy, reconciling~\cite{baniassadi2018synergies}). Thus, whereas 29.5~$^\circ$C is an empirical crossover specific to the ASHRAE DB~II dataset, $\Delta \bar{T}_{\text{outward}} = 0$ is the general physical phase boundary, which we evaluate via accuracy and AUROC across both the 60 real-BIM EnergyPlus scenarios and the 25 global megacity prototypes.
+
+\subsection{Zero-metadata 3D room-level thermal topology recovery}
+Each raw IFC2x3/IFC4 file is parsed in world coordinates via \texttt{IfcOpenShell} (v0.9.0) strictly from \texttt{IfcWall}, \texttt{IfcDoor}, and \texttt{IfcWindow} meshes, ignoring all \texttt{IfcSpace}, \texttt{IfcBuildingStorey}, \texttt{IfcRelSpaceBoundary}, and property-set annotations. Story elevations are recovered by 1D gap clustering of wall base elevations ($\Delta z_{\text{gap}}=1.6$~m). On each story, buffered walls ($0.08$~m) and doors ($0.14$~m) are unioned via \texttt{Shapely}, and interior holes ($3.0$--$250.0$~m$^2$) define enclosed room polygons. Opposing normal probes classify exterior walls and cardinal orientations (N/E/S/W), which are mapped to nearest rooms along with window areas. A room is classified as cross-ventilated if it exposes $\ge 2$ cardinal facades or connects via an interior door ($\le 0.75$~m) to a room on a distinct facade.
+
+\subsection{Compound heatwave--blackout physics and retrofit packages}
+Official EPW files for five U.S. urban climates (Phoenix, Houston, Chicago, Washington, Los Angeles) and 25 global megacities are augmented with a smooth diurnal UHI profile (+1.0~$^\circ$C daytime, +2.5~$^\circ$C nighttime; plus a uniform +2.0~$^\circ$C warming stress test), preserving specific humidity via Magnus--Tetens saturation vapor pressure. Peak 72-hour heatwaves are identified via maximum 72-hour rolling NOAA Rothfusz Heat Index (HI)~\cite{rothfusz1990heat}. Gold-standard building simulations run multi-zone \texttt{EnergyPlus 26.2.0} (7-day AC warm-up followed by 72-hour zero-HVAC outage with explicit concrete thermal mass layer scaled by $C_m$, roof solar absorptance $1-\text{albedo}$, and operable night-flush ventilation when $T_{\text{out}} < T_{\text{in}}-1.0~^\circ$C). Our fast stock surrogate solves an unconditionally stable implicit $2\times 2$ two-node (air + thermal mass) energy and moisture balance, executing 14,415 urban homes across five retrofits in 5.1~s. Exposure metrics follow the U.S. National Weather Service (NWS) Danger threshold ($\text{HI}\ge 39.4~^\circ$C, representing dangerous heat exposure rather than a direct mortality threshold), excess degree-hours ($T_{\text{in}}>30~^\circ$C), hours to danger, and wet-bulb temperature~\cite{stull2011wet}. Evaluated retrofit packages comprise: unretrofitted Baseline; \texttt{R1} (carbon-oriented air sealing + wall insulation); \texttt{R2} (heat-pump electrification); \texttt{R3} (passive cool roof + exterior shading + operable night-flush); and \texttt{R4} (co-optimized \texttt{R1}+\texttt{R2}+\texttt{R3}).
+
+\subsection{Closed-loop VLM auditing, non-VLM control, and LOBO CRC}
+For each building, a compact visual summary image of recovered 3D cardinal wall/window areas, story count, top-floor room ratio, and cross-ventilation fraction is passed to a local Ollama VLM (\texttt{qwen2.5vl:7b}, \texttt{llama3.2-vision:11b}, or \texttt{qwen2.5vl:32b}; temperature 0.1). In Stage~A, the VLM outputs a structured JSON visual-semantic prior $\mu_{\text{VLM}}$ covering 10 physical parameters alongside its direct no-physics retrofit intuition. In Stage~B, open-loop simulation residuals (seasonal bill bias plus, when triggered, simulated noisy 48-hour indoor temperature logger features with Gaussian sensor noise $\sigma = 0.25~^\circ$C) are fed back to the VLM, which outputs parameter-level fault-flexibility weights $w_i \in [0.4, 2.5]$. In Stage~C, trust-region least squares solves the equal-regularization ($\lambda = 0.08$) MAP inverse problem:
+\begin{equation}
+  \hat{\theta} = \arg\min_{\theta \in [\underline{\theta},\overline{\theta}]} \left\| r_{\text{data}}(\theta) \right\|_2^2 + \lambda \sum_{i} \left(\frac{\theta_i - \mu_{\text{prior},i}}{(\overline{\theta}_i - \underline{\theta}_i)\, w_i}\right)^2.
+\end{equation}
+To isolate the exact incremental contribution of the VLM versus physical modeling and sensing, we evaluate a dedicated non-VLM control baseline (\texttt{Room-3D + 48 h, No-VLM}) using identical 3D topology, default physical priors, identical simulated 48-hour sensor traces, and $\lambda = 0.08$ without any VLM calls.
+
+For each held-out test building $b \in \{1,\dots,12\}$, nested leave-one-building-out (LOBO) conformal risk control~\cite{angelopoulos2024crc} selects the smallest additive safety margin $\hat{\delta}(\alpha)$ strictly on the $n_{\text{cal}}=11$ held-in buildings satisfying
+\begin{equation}
+  \frac{\sum_{i \neq b} L_i(\delta) + 1}{n_{\text{cal}} + 1} \le \alpha,
+\end{equation}
+where $L_i(\delta) \in [0, 1]$ is the building-level false-negative rate on dangerous heat-exposure scenarios ($\text{HI}\ge 39.4~^\circ$C). Because $L_i(\delta) \ge 0$, the left-hand side has a strict finite-sample floor of $1/(n_{\text{cal}}+1) = 1/12 = 8.33\%$. Accordingly, any target $\alpha < 8.33\%$ (such as $\alpha = 5\%$) is mathematically infeasible for a finite threshold under $n_{\text{cal}}=11$ and triggers a conservative fallback ($\hat{\delta} = \infty$, 100\% alarm). For feasible targets $\alpha \ge 10\%$, CRC controls the finite-sample expected false-negative risk $\mathbb{E}[L_{b}(\hat{\delta})] \le \alpha$ under building-level exchangeability; it is a statistical expectation bound rather than a worst-case life-safety guarantee for individual buildings.
+
+\subsection{U.S. stock jackknife uncertainty, 500-draw policy MC, and global prototypes}
+All 14,415 eligible urban records (\texttt{UATYP10} $\in \{\text{U},\text{C}\}$) in \texttt{recs2020\_public\_v7.csv} (100.44 million weighted urban homes via \texttt{NWEIGHT}) map reported envelope, HVAC, outage, backup, demographic, and state variables to our implicit two-node surrogate across five representative U.S. urban climates. We independently cross-validated this implicit two-node surrogate against multi-zone EnergyPlus 26.2 across all 60 real-BIM scenarios without refitting. To separate survey-sampling uncertainty from physical-parameter uncertainty, we first computed sampling standard errors and 95\% confidence intervals for all national subgroups and all 51 states/DC using the 60 official EIA jackknife replicate weights (\texttt{NWEIGHT1}--\texttt{NWEIGHT60}) via $\mathrm{SE}(\hat{\theta}) = \sqrt{\frac{59}{60}\sum_{r=1}^{60}(\hat{\theta}_r - \hat{\theta})^2}$, suppressing the 4 states with $n < 30$ in either income stratum (Maine, New Hampshire, South Dakota, Vermont). We then conducted a 500-draw national physical-parameter Monte Carlo across all 14,415 homes that simultaneously resamples RECS replicate weights and perturbs thermal mass $C_m$ ($\pm 30\%$), wall/roof U-values ($\pm 25\%$), infiltration ($\pm 30\%$), SHGC ($\pm 25\%$), operable cross-ventilation/night-flush behavior ($\pm 40\%$), and outdoor heatwave severity ($\pm 1.5~^\circ$C).
+
+Municipal \$10 billion budget allocation evaluates seven auditing regimes across resilience-equity weights $w_{\text{res}}\in[0, 4.0]$ with 500-draw joint Monte Carlo perturbations (RECS replicate weights, audit fees $\pm 30\%$, retrofit capex $\pm 25\%$, and prediction errors), explicitly including the non-VLM control (\texttt{Room-3D + 48 h + CRC, No-VLM}) at \$137/home effective cost (\$147/home minus \$10/home VLM compute/orchestration) alongside traditional DOE WAP / ASHRAE Level~II on-site audits (\$1,100/home). Global megacity regimes simulate a standardized top-floor corner residential prototype across lightweight (85), medium (145), and heavy (230~kJ~m$^{-2}$~K$^{-1}$) thermal-mass archetypes for 25 megacities spanning six continents under current UHI and +2.0~$^\circ$C stress-test conditions.
+
+\section{Results}\label{sec:results}
+
+\subsection{Room-level heat traps, field validation, and the physical tipping threshold}
+
+Without reading \texttt{IfcSpace}, \texttt{IfcBuildingStorey}, \texttt{IfcRelSpaceBoundary}, or thermal property sets, our pure-3D geometric extractor recovered 822 rooms across 12 strictly independent real IFC projects in 0.4--16.1~s per building. On the naturally corrupted 63~MB Dutch social-housing model \texttt{Schependomlaan\_Dirty} (raw metadata erroneously declaring \texttt{storeys=1} and \texttt{spaces=0})~\cite{beetz2016schependomlaan}, it recovered all 4 true stories, 47 enclosed rooms, 76 door-connectivity links, and 590.13~m$^2$ of room floor area, matching the intact design model \texttt{Schependomlaan\_Design} with 0.00\% floor-area error and 0.00~$^\circ$C EnergyPlus 26.2 blackout Peak HI MAE across Chicago, Houston, and Phoenix (Fig.~\ref{fig:fig1}a,b). Across all 60 real-BIM scenarios (12 buildings $\times$ 5 U.S. cities), the worst-exposed room exceeded the best-sheltered room by 10.48~$^\circ$C Peak HI on average and up to 24.89~$^\circ$C (Fig.~\ref{fig:fig1}c). Carbon-oriented air sealing plus insulation (\texttt{R1}) worsened worst-room blackout Peak HI in \textbf{85.0\%} of scenarios (+9.22~$^\circ$C mean increase), whereas co-optimized passive cooling plus electrification (\texttt{R4}) cut annual CO$_2$ by 36.6\% and blackout excess degree-hours ($>30~^\circ$C) by 76.7\%.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure1.pdf}
+  \caption{\textbf{Room-level 3D dirty-BIM recovery, decarbonization maladaptation, and intra-building thermal disparity.}
+  \textbf{a}, Recovered room-level thermal plan of naturally corrupted \texttt{Schependomlaan\_Dirty} (Chicago, 72-hour blackout under \texttt{R1}, zero \texttt{IfcSpace}).
+  \textbf{b}, 72-hour compound heatwave--blackout Heat Index trajectories showing severe maladaptation under carbon-only air sealing (\texttt{R1}), cooling relief under co-optimized retrofits (\texttt{R4}), and dirty- versus clean-BIM parity inset (MAE = 0.00~$^\circ$C).
+  \textbf{c}, Intra-building best- versus worst-room Peak HI dumbbell plot across 12 independent real IFC projects (5-city mean; corpus mean gap 10.5~$^\circ$C).}
+  \label{fig:fig1}
+\end{figure}
+
+External validation on \textbf{15,384 real field observations} across \textbf{230 free-running building IDs in 50 global cities} (ASHRAE DB~II~\cite{foldvary2018development}) directly confirms the indoor--outdoor temperature reversal underlying this conflict (Fig.~\ref{fig:fig2}a). Under moderate warm conditions ($T_{\text{out}} \in [22, 32]~^\circ$C, $n=13,499$), \textbf{74.0\%} of real free-running rooms were warmer than outdoor air (mean $\Delta T_{\text{in--out}} = +1.56~^\circ$C; 91.2\% and $+3.17~^\circ$C at 22--24~$^\circ$C). Above a dataset crossover of $T_{\text{crit}} = \mathbf{29.5~^\circ\text{C}}$ (1,000-resample building-cluster bootstrap 95\% CI: \textbf{28.3--31.0~$^\circ$C}), the gradient reverses: at $T_{\text{out}} \ge 34~^\circ$C ($n=1,158$), \textbf{86.9\%} of rooms remained cooler than outdoors (mean $\Delta T_{\text{in--out}} = -4.76~^\circ$C). Sensitivity audits confirm that this reversal is not an artifact of daily-mean ISD fallback or inferred building IDs: restricting exclusively to direct study-reported \texttt{t\_out} ($n=14,295$, 219 buildings) yields $T_{\text{crit}} = 29.4~^\circ$C (95\% CI: 28.3--30.9~$^\circ$C; 72.5\% warmer below vs 86.7\% cooler above), and restricting further to verified non-inferred physical buildings (\texttt{building\_id\_inf = no}, $n=9,422$, 176 buildings) yields $T_{\text{crit}} = 30.2~^\circ$C (95\% CI: 29.2--31.9~$^\circ$C). The reversal holds independently across multifamily housing ($n=4,663$, 161 buildings: $T_{\text{crit}}=30.4~^\circ$C; 78.9\% warmer vs 86.7\% cooler), offices ($n=10,324$: $28.9~^\circ$C), and classrooms ($n=246$: $28.6~^\circ$C). In 50-city leave-one-city-out cross-validation, the empirical relationship transfers with a city-median MAE of \textbf{1.73~$^\circ$C} (observation-weighted MAE 2.18~$^\circ$C, 77.0\% sign accuracy), and our two-node heat balance matches the binned field means with \textbf{1.21~$^\circ$C} bin MAE.
+
+Applying the resulting zero-parameter physical tipping criterion ($\Delta \bar{T}_{\text{outward}} = \bar{T}_{\text{in,eq}} - \bar{T}_{\text{out,hw}} > 0$) separates maladaptation from passive synergy with \textbf{88.3\% classification accuracy} and \textbf{AUROC = 0.954} across all 60 EnergyPlus real-BIM scenarios (Fig.~\ref{fig:fig2}b), and \textbf{88.0\% accuracy} (\textbf{AUROC = 0.912}, Pearson $r = 0.824$) across the 25 global megacities. This reconciles prior case studies showing passive synergy in hot desert climates~\cite{baniassadi2018synergies}: the 15\% of scenarios where \texttt{R1} improved blackout resilience occurred precisely in high-mass or lower-gain buildings under extreme Phoenix and Houston heat where $\Delta \bar{T}_{\text{outward}} < 0$ (Fig.~\ref{fig:fig2}b, bottom-left quadrant).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure2.pdf}
+  \caption{\textbf{External field validation, physical tipping criterion, transient equifinality, and component attribution.}
+  \textbf{a}, Real-world validation across 15,384 observations in 230 free-running buildings across 50 cities (ASHRAE DB~II), showing outward heat flow below $T_{\text{crit}}=29.5~^\circ$C and inward buffering above it (two-node bin MAE = 1.21~$^\circ$C).
+  \textbf{b}, Zero-parameter physical tipping criterion ($\bar{T}_{\text{in,eq}} - \bar{T}_{\text{out,hw}} > 0$) separating maladaptation from passive synergy across 60 EnergyPlus real-BIM scenarios (88.3\% accuracy, AUROC = 0.954).
+  \textbf{c}, Equifinality paradox quadrants contrasting open-loop VLM-BEM, whole-building BEM, and closed-loop VLM + 48~h sensing.
+  \textbf{d}, Six-stage equal-regularization ($\lambda=0.08$) raincloud attribution including the non-VLM 48-hour sensor control baseline ($n=60$).}
+  \label{fig:fig2}
+\end{figure}
+
+\subsection{National scenarios reveal a low-income maladaptation belt across U.S. cities}
+
+In independent cross-validation against multi-zone EnergyPlus 26.2 across the 60 real-BIM scenarios, our implicit two-node surrogate reproduced baseline worst-room Peak HI with a MAE of \textbf{3.26~$^\circ$C} (bias $-0.18~^\circ$C, Pearson $r = 0.890$) and \texttt{R1} $\Delta$HI with $r = 0.747$ (71.7\% maladaptation sign agreement). Propagating this surrogate across all \textbf{14,415 eligible U.S. urban households} in EIA RECS 2020 (weighted to \textbf{100.44 million urban homes} via \texttt{NWEIGHT} with 60-replicate jackknife 95\% sampling CIs) demonstrates that this physical conflict persists at national scale and distributes unequally across housing and income groups (Fig.~\ref{fig:fig5}; Table~\ref{tab:tier2}). Under our modeled current-UHI compound blackout scenario, \textbf{92.5\%} of U.S. urban homes (sampling 95\% CI: 92.1--92.9\%) experience dangerous heat exposure ($\text{HI} \ge 39.4~^\circ$C for $\ge 4$~h) in their most-exposed living room, including \textbf{97.2\%} (96.4--98.1\%) of Black households, \textbf{94.9\%} (93.8--96.0\%) of Hispanic households, \textbf{94.6\%} (93.8--95.4\%) of low-income ($<$\$35k) households, and \textbf{92.5\%} (91.2--93.8\%; 12.23 million) of homes relying on electric medical devices.
+
+Because survey-jackknife CIs reflect only sampling variance and not physical-parameter uncertainty, our 500-draw national physical Monte Carlo jointly perturbs $C_m$ ($\pm 30\%$), $U$-values ($\pm 25\%$), infiltration ($\pm 30\%$), SHGC ($\pm 25\%$), cross-ventilation ($\pm 40\%$), outdoor heatwave severity ($\pm 1.5~^\circ$C), and RECS replicate weights. Across all 500 joint physical draws, baseline dangerous heat exposure averages \textbf{91.6\%} (total 95\% uncertainty interval: \textbf{83.7--95.3\%}), \texttt{R1} carbon-only maladaptation averages \textbf{62.3\%} (total 95\% UI: \textbf{35.6--85.9\%}), low-income \texttt{R1} maladaptation averages \textbf{71.0\%} (total 95\% UI: \textbf{46.0--91.1\%}), and \texttt{R4} residual dangerous heat exposure averages \textbf{35.7\%} (total 95\% UI: \textbf{12.9--63.7\%}), confirming that both widespread maladaptation and the low-income disparity remain robust across wide physical and behavioral assumptions.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure5.pdf}
+  \caption{\textbf{Spatial geography of modeled urban maladaptation, environmental injustice, and +2.0~$^\circ$C stress-test limits across the United States (RECS 2020, 100.44M weighted urban homes).}
+  \textbf{a}, State-level GIS choropleth map of modeled urban homes experiencing \texttt{R1} carbon-only maladaptation (\%) across the contiguous United States.
+  \textbf{b}, Spatial environmental injustice map showing the low-income versus higher-income maladaptation gap (percentage points) across 47/51 EIA-reliable states ($n \ge 30$ per stratum; 4 hatched states suppressed), exposing a Southern and Southwestern penalty belt led by Louisiana (+39.3~pp), Oklahoma (+36.2~pp), Mississippi (+35.9~pp), Arizona (+33.5~pp), and New Mexico (+33.2~pp).
+  \textbf{c}, Demographic and housing rescue-arrow dumbbell plot with 60-replicate jackknife 95\% CIs across 10 urban subgroups.
+  \textbf{d}, +2.0~$^\circ$C warming stress-test slopegraph showing \texttt{R4} residual dangerous heat exposure doubling from 31.1\% to 61.4\%.}
+  \label{fig:fig5}
+\end{figure}
+
+Projecting these weighted estimates onto state-level GIS maps uncovers a sharp divergence between aggregate maladaptation and socioeconomic disparity (Fig.~\ref{fig:fig5}a,b). While aggregate \texttt{R1} maladaptation averages \textbf{65.3\%} (95\% CI: 64.5--66.1\%) nationwide and peaks in Marine, Mixed-Humid, and Cold states where winter-oriented sealing blocks outward heat rejection, the \textbf{low-income maladaptation penalty} concentrates across the Southern and Southwestern Sunbelt. Among the 47 EIA-reliable states, the largest statistically significant low-income versus higher-income maladaptation gaps occur in Louisiana (\textbf{+39.3~pp}, 95\% CI: 26.4--52.2~pp), Oklahoma (\textbf{+36.2~pp}, 23.2--49.2~pp), Mississippi (\textbf{+35.9~pp}, 16.9--54.9~pp), Arizona (\textbf{+33.5~pp}, 23.4--43.6~pp), and New Mexico (\textbf{+33.2~pp}, 15.2--51.1~pp; Fig.~\ref{fig:fig5}b). Nationally, \texttt{R1} maladaptation disproportionately affects low-income (\textbf{74.3\%}, +1.26~$^\circ$C mean Peak HI increase), Black (\textbf{72.9\%}), multifamily 5+ unit (\textbf{76.1\%}), and urban mobile-home (\textbf{96.2\%}) households (Fig.~\ref{fig:fig5}c). Co-optimized \texttt{R4} cuts modeled dangerous heat exposure from 95.6\% to 1.8\% in Washington and from 99.9\% to 25.6\% in Chicago, yet in extreme Phoenix and Houston scenarios, 63.0\% and 73.0\% of homes retain dangerous heat hours. Under a \textbf{+2.0~$^\circ$C warming stress test}, nationwide \texttt{R4} residual dangerous heat exposure doubles from \textbf{31.1\% to 61.4\%} (Fig.~\ref{fig:fig5}d), defining clear limits for the evaluated passive retrofit packages.
+
+\begin{table}[t]
+\caption{Weighted U.S. urban housing exposure and maladaptation scenarios (RECS 2020, 100.44M homes; 60-replicate jackknife 95\% CIs).}\label{tab:tier2}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrr}
+\toprule
+Urban subgroup & Homes & Base danger & R1 maladapt. & R4 danger \\
+ & (M) & (\% [95\% CI]) & (\% [95\% CI]) & (\% [95\% CI]) \\
+\midrule
+All Urban & 100.44 & 92.5 [92.1--92.9] & 65.3 [64.5--66.1] & 31.1 [30.5--31.8] \\
+Elderly (65+) & 30.04 & 92.9 [92.1--93.7] & 62.8 [61.1--64.6] & 29.2 [27.7--30.7] \\
+Medical Device & 13.22 & 92.5 [91.2--93.8] & 65.0 [62.7--67.3] & 31.6 [28.9--34.4] \\
+Low-Inc. ($<$\$35k) & 29.90 & 94.6 [93.8--95.4] & 74.3 [72.6--75.9] & 43.0 [41.1--44.9] \\
+Black & 12.02 & 97.2 [96.4--98.1] & 72.9 [70.4--75.4] & 33.4 [30.8--36.0] \\
+Hispanic & 13.04 & 94.9 [93.8--96.0] & 60.5 [57.2--63.7] & 49.7 [46.6--52.8] \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Global prototypes reveal an asymmetric North--South adaptation divide}
+
+Evaluating standardized residential prototypes across \textbf{25 global megacities spanning six continents} (13 Global North and 12 Global South cities; three thermal-mass archetypes each) under current UHI and +2.0~$^\circ$C stress-test conditions confirms that carbon-sealing maladaptation is widespread while revealing an asymmetric global adaptation divide (Fig.~\ref{fig:fig7}). Carbon-only air sealing (\texttt{R1}) worsened 72-hour blackout Peak HI in \textbf{19 of 25 megacities (76\%)}, with the sharpest modeled penalties in temperate and Mediterranean cities, led by Cape Town (+3.3~$^\circ$C), Los Angeles (+3.3~$^\circ$C), Paris (+2.8~$^\circ$C), London (+2.7~$^\circ$C), Istanbul (+2.7~$^\circ$C), and Athens (+2.2~$^\circ$C), producing a 1.57$\times$ larger mean \texttt{R1} penalty in Global North cities (+1.41~$^\circ$C) than in Global South cities (+0.90~$^\circ$C).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure7.pdf}
+  \caption{\textbf{Standardized urban heatwave--blackout regimes across 25 global megacities on six continents.}
+  \textbf{a}, Global GIS map of 25 megacities classified into three physical--policy regimes (marker size proportional to +2.0~$^\circ$C stress-test residual danger hours after \texttt{R4} co-optimization).
+  \textbf{b}, Phase diagram of \texttt{R1} carbon-only maladaptation penalty ($\Delta$HI) versus \texttt{R4} residual Peak HI, separating Temperate Maladaptation Traps (Regime~I) from Passive Retrofit Limit megacities (Regime~III).
+  \textbf{c}, Asymmetric Global North ($n=13$) versus Global South ($n=12$) residual dangerous heat exposure from current UHI to the +2.0~$^\circ$C stress test (18.7 vs 7.5~h current; 23.9 vs 13.4~h under +2.0~$^\circ$C).}
+  \label{fig:fig7}
+\end{figure}
+
+Jointly mapping \texttt{R1} maladaptation against \texttt{R4} residual blackout Peak HI organizes these standardized city prototypes into \textbf{three physical--policy adaptation regimes} (Fig.~\ref{fig:fig7}a,b):
+\begin{enumerate}
+  \item \textbf{Regime~I: Temperate Maladaptation Trap (13 cities; e.g., London, Paris, Madrid, Athens, Los Angeles, Cape Town, Santiago, S\~{a}o Paulo).} These cities face the highest self-inflicted maladaptation from carbon-only winter sealing, yet co-optimized passive cooling plus night-flush (\texttt{R4}) virtually eliminates dangerous heat hours (0.0--0.3~h residual).
+  \item \textbf{Regime~II: Humid Night-Flush Limit (6 cities; Tokyo, Houston, Beijing, Miami, Dakar, Chicago).} High nighttime humidity limits passive night-flush cooling (4.7--19.7~h residual danger under current UHI, rising to 14.0--38.0~h under the +2.0~$^\circ$C stress test), requiring co-optimized envelopes paired with backup cooling or microgrids.
+  \item \textbf{Regime~III: Passive Retrofit Limit (6 cities, 5 in the Global South: New Delhi, Karachi, Mumbai, Singapore, Manila, plus Shanghai).} Even full \texttt{R4} co-optimized retrofits leave 24.7--46.7~h of NWS Danger exposure per 72-hour blackout (rising to 36.0--52.3~h under +2.0~$^\circ$C).
+\end{enumerate}
+
+This reveals a stark \textbf{Global North--South adaptation divide} under standardized housing assumptions (Fig.~\ref{fig:fig7}c): whereas temperate Global North cities primarily risk \emph{policy-induced maladaptation} that can be resolved within the building envelope, Global South megacities experience \textbf{2.5$\times$ more residual dangerous heat hours even after optimal passive retrofits} (18.7 vs 7.5~h currently; 23.9 vs 13.4~h under +2.0~$^\circ$C). International urban climate finance therefore cannot export temperate envelope codes unchanged to the tropical Global South; retrofits there must be coupled with grid hardening, solar--battery microgrids, and accessible public cooling shelters.
+
+\subsection{Auditing physics, component attribution, and cross-family VLM parity}
+
+Across the 60 real-BIM scenarios, conventional \texttt{Whole-Building Annual BEM} passed ASHRAE-14 monthly calibration in 100\% of cases (2.59\% CV-RMSE) yet suffered a worst-room Peak HI MAE of \textbf{8.93~$^\circ$C} and survival-time MAE of \textbf{15.85~h}, illustrating the \emph{transient equifinality paradox} (Fig.~\ref{fig:fig2}c; Table~\ref{tab:tier1}). Conversely, querying local \texttt{qwen2.5vl:7b} directly without physics (\texttt{Pure VLM Intuition}) recognized \texttt{R1} maladaptation in \textbf{0.0\%} of cases and collapsed 100\% onto \texttt{R4}, while \texttt{Open-Loop VLM-to-BEM} failed ASHRAE-14 in \textbf{75.0\%} of scenarios (mean CV-RMSE = \textbf{25.75\%}).
+
+A strictly controlled equal-regularization ablation ($\lambda = 0.08$) including our non-VLM 48-hour sensor control baseline (\texttt{Room-3D + 48 h, No-VLM}) transparently isolates where accuracy gains originate (Fig.~\ref{fig:fig2}d; Table~\ref{tab:tier1}). First, replacing whole-building averaging with zero-metadata 3D room topology (\texttt{Room-3D Default}) drives the largest single reduction in Peak HI MAE (\textbf{8.93 $\rightarrow$ 4.71~$^\circ$C}, $-47.3\%$). Second, assimilating simulated noisy 48-hour indoor temperature traces without any VLM (\texttt{Room-3D + 48 h, No-VLM}) drives the second major drop in Peak HI MAE (\textbf{4.71 $\rightarrow$ 3.37~$^\circ$C}) and cuts survival-time MAE to 10.42~h. Third, adding closed-loop VLM priors and residual-driven fault weights (\texttt{Full CL-VLM + 48 h}) yields nearly identical Peak HI MAE (\textbf{3.40~$^\circ$C}, $-61.9\%$ vs whole-building BEM) while achieving the lowest monthly bill CV-RMSE (\textbf{2.39\%} vs 2.48\% No-VLM) and the lowest blackout survival-time MAE (\textbf{9.45~h} vs 10.42~h No-VLM, $-9.3\%$). Thus, 3D room geometry and short-term transient sensing are the primary physical drivers of Peak HI accuracy, whereas physics-grounded VLM closure prevents open-loop AI hallucination and refines monthly calibration and survival-time timing.
+
+\begin{table}[t]
+\caption{Strict equal-regularization ($\lambda=0.08$) component attribution across 60 real-BIM scenarios (12 IFCs $\times$ 5 cities), including the non-VLM 48-hour sensor control baseline.}\label{tab:tier1}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrl}
+\toprule
+Auditing method & CV-RMSE & ASHRAE & HI MAE & Surv. & Primary role \\
+ & (\%) & (\%) & ($^\circ$C) & (h) & \\
+\midrule
+Pure VLM (7B) & --- & --- & --- & --- & 0\% maladapt. rec. \\
+Open-Loop VLM-BEM & 25.75 & 25.0 & 3.84 & 11.88 & 75\% fail bills \\
+Whole-Bldg BEM & 2.59 & 100.0 & 8.93 & 15.85 & Spatial blindness \\
+Room-3D Default & 2.56 & 100.0 & 4.71 & 13.02 & $-47.3\%$ HI err. \\
+Room-3D + VLM Prior & 2.64 & 100.0 & 4.31 & 13.18 & $-0.40~^\circ$C prior \\
+CL-VLM Weights (0-S) & \textbf{2.39} & \textbf{100.0} & 4.41 & 13.50 & Lowest CV-RMSE \\
+Room-3D+48 h (No-VLM) & 2.48 & 100.0 & \textbf{3.37} & 10.42 & 48 h transient ID \\
+\textbf{Full CL-VLM+48 h} & \textbf{2.39} & \textbf{100.0} & 3.40 & \textbf{9.45} & \textbf{Best CV \& surv.} \\
+\botrule
+\end{tabular*}
+\end{table}
+
+Benchmarking three local multimodal VLMs spanning two model families and a 4.5$\times$ parameter range (\texttt{qwen2.5vl:7b}, \texttt{llama3.2-vision:11b}, and \texttt{qwen2.5vl:32b}) across all 12 buildings confirms that scaling parameter count does not cure open-loop failure (Fig.~\ref{fig:fig3}). Open-loop \texttt{llama3.2-vision:11b} posted 23.2\% CV-RMSE and 100\% maladaptive \texttt{R1} collapse, while 32B \texttt{qwen2.5vl:32b} still posted 17.3\% CV-RMSE (failing ASHRAE-14; Fig.~\ref{fig:fig3}a). Inside the closed-loop solver, all 36 building trajectories converged below 5\% CV-RMSE and achieved virtually identical Peak HI MAE (3.65, 3.61, and 3.67~$^\circ$C), with 7B running \textbf{5.2$\times$ faster} than 32B (12.0~s vs 62.0~s per building; Fig.~\ref{fig:fig3}b,c).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure3.pdf}
+  \caption{\textbf{Cross-scale and cross-family local VLM benchmark across 12 independent buildings (7B vs 11B vs 32B).}
+  \textbf{a}, Per-building monthly CV-RMSE heatmap across all 12 real IFC projects and three local VLMs, contrasting open-loop failures (left; up to 47.9\%) against uniform closed-loop convergence (right; 1.4\%--4.9\%).
+  \textbf{b}, All 36 individual building trajectories (faint lines) and family means (bold) collapsing below the 15\% ASHRAE-14 limit under physics closure.
+  \textbf{c}, Building-level closed-loop 72-hour Peak HI MAE distributions showing cross-family parity (3.61--3.67~$^\circ$C) with 5.2$\times$ faster inference at 7B (12.0~s vs 62.0~s per building).}
+  \label{fig:fig3}
+\end{figure}
+
+\subsection{Conformal risk control and municipal \$10 billion budget trade-offs}
+
+Missing a truly dangerous overheating building (false negative) carries far graver consequences than a conservative warning (false positive). Under nested LOBO conformal risk control across $M=12$ independent buildings ($n_{\text{cal}}=11$), the finite-sample feasibility floor is $1/(n_{\text{cal}}+1) = 8.33\%$ (Fig.~\ref{fig:fig4}a). Below this floor (e.g., $\alpha = 5\%$), no finite margin satisfies the CRC bound and the auditor invokes a conservative 100\%-alarm fallback ($\hat{\delta}=\infty$, 0.0\% empirical FN). Across all feasible targets $\alpha \in [10\%, 30\%]$, every calibrated method held empirical out-of-building FN risk below $\alpha$ (Fig.~\ref{fig:fig4}a). However, spatial blindness imposes a steep efficiency penalty: at $\alpha=10\%$, Whole-Building CRC required a +7.93~$^\circ$C margin, inflating false-positive alarms to 36.46\% and triggering sensors in 48.33\% of cases (Fig.~\ref{fig:fig4}b). Our \texttt{Full CL-VLM + 48 h VOI + CRC} protocol held empirical FN risk at 7.22\% ($\le 10\%$) while cutting false positives 2.1-fold to \textbf{17.71\%} and limiting selective sensor deployment to \textbf{10.0\%} of scenarios (a \textbf{90.0\% reduction} in monitoring burden). Notably, the non-VLM control (\texttt{Room-3D + 48 h + CRC, No-VLM}) achieved equally strong risk control at $\alpha=10\%$, posting \textbf{1.67\%} empirical FN risk, \textbf{14.58\%} false positives, and the same \textbf{10.0\%} sensor trigger rate (Fig.~\ref{fig:fig4}a,b).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure4.pdf}
+  \caption{\textbf{Strictly nested LOBO asymmetric conformal risk control ($M=12$, $n_{\text{cal}}=11$).}
+  \textbf{a}, Conformal risk-control envelope explicitly separating the mathematically infeasible regime ($\alpha < 1/12 = 8.33\%$, shaded hatch: conservative $\hat{\delta}=\infty$ 100\%-alarm fallback) from the feasible expected-risk region ($\alpha \ge 10\%$, where empirical out-of-building FN risk remains $\le \alpha$).
+  \textbf{b}, Two-dimensional operational efficiency phase space for feasible $\alpha \ge 10\%$, showing 2.1-fold fewer false alarms than whole-building CRC and a 90.0\% sensor reduction.}
+  \label{fig:fig4}
+\end{figure}
+
+Evaluating a \$10 billion municipal retrofit fund via \textbf{500-draw joint Monte Carlo} (jointly perturbing RECS replicate weights, audit fees, capex, and model errors) quantifies the policy trade-offs between audit cost, heat protection, and carbon abatement (Fig.~\ref{fig:fig6}; Table~\ref{tab:tier3}). Carbon-only allocation (\texttt{Carbon-Only Oracle}) and \texttt{Pure VLM Heuristic} maximize annual CO$_2$ (5.17 and 5.04~MtCO$_2$/yr) but trigger \textbf{73.5\%} and \textbf{67.7\%} maladaptation while lifting only 28k and 87k homes from dangerous heat exposure. \texttt{Traditional Full Audits} (\$1,100/home) eliminate maladaptation (0.0\%) but divert substantial capital into administrative engineering fees, lifting \textbf{1,258k} homes (95\% CI: 926k--1,717k) and abating 1.09~MtCO$_2$/yr at $w_{\text{res}}=1.0$. \texttt{Whole-Building Annual BEM} achieves higher annual CO$_2$ abatement at $w_{\text{res}}=1.0$ (2.12 vs 1.74~MtCO$_2$/yr) because spatial blindness underestimates overheating and favors carbon-heavy retrofits, but does so at the cost of protecting 273k fewer homes (1,511k) and incurring 0.91\% maladaptation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{Figure6.pdf}
+  \caption{\textbf{Municipal \$10B carbon--resilience Pareto frontier and 500-draw joint Monte Carlo robustness.}
+  \textbf{a}, Deterministic continuous Pareto frontiers ($w_{\text{res}} \in [0, 4.0]$) with shaded budget-efficiency gain over traditional full audits; callout reports the consistent 500-draw MC mean gain (+41.8\% homes, +59.6\% CO$_2$) at $w_{\text{res}}=1.0$.
+  \textbf{b}, Publication forest plot of 500-draw joint Monte Carlo 95\% confidence intervals at $w_{\text{res}}=1.0$ (jointly incorporating RECS replicate weights, audit-cost, capex, and error uncertainty), explicitly including the non-VLM \texttt{Room-3D + 48 h + CRC} baseline.}
+  \label{fig:fig6}
+\end{figure}
+
+Our \texttt{Full CL-VLM + 3D + VOI + CRC} protocol (\$147/home effective cost) lifts \textbf{1,784k} urban homes (95\% CI: 1,472k--2,148k) out of dangerous heat exposure with \textbf{0.0\% maladaptation} and \textbf{1.74~MtCO$_2$/yr} abated, protecting a paired average of \textbf{+525.6k more homes} (+41.8\%, 95\% CI: +342.2k to +807.9k; 100\% probability of gain) than traditional full audits. Crucially, adding the non-VLM control (\texttt{Room-3D + 48 h + CRC, No-VLM}; \$137/home without VLM compute overhead) lifts \textbf{1,795k} urban homes (95\% CI: 1,488k--2,161k) and abates \textbf{1.76~MtCO$_2$/yr} with \textbf{0.0\% maladaptation}, outperforming the VLM-assisted variant by a small paired margin of \textbf{+11.0k homes} (95\% CI: +2.5k to +20.2k) due to lower per-home screening cost. Likewise, comparing against the zero-sensor 3D physics variant (\texttt{CL-VLM + 3D, 0-Sensor}: 1,748k lifted, 1.79~MtCO$_2$/yr, 0.01\% maladaptation) shows a modest paired incremental gain of \textbf{+35.8k homes} (95\% CI: $-16.2$k to +93.2k; 89.8\% probability $>0$). Together, these controls establish that the dominant municipal dividend comes from replacing costly \$1,100 on-site whole-building audits with automated 3D room-level physics screening and conformal risk control, rather than from foundation-model inference itself.
+
+\begin{table}[t]
+\caption{Municipal \$10B allocation performance at $w_{\text{res}}=1.0$ (500-draw joint Monte Carlo mean [95\% CI], including RECS replicate weights and non-VLM control).}\label{tab:tier3}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrr}
+\toprule
+Auditing regime & Lifted (k) & CO$_2$ (Mt/yr) & Maladapt. (\%) \\
+\midrule
+Carbon-Only Oracle & 28 [11--56] & 5.17 [4.32--6.14] & 73.5 [70.2--76.0] \\
+Pure VLM Heuristic & 87 [47--146] & 5.04 [4.27--6.05] & 67.7 [64.0--71.4] \\
+Traditional (\$1,100) & 1,258 [926--1,717] & 1.09 [0.65--1.65] & 0.0 [0.0--0.0] \\
+Whole-Bldg BEM & 1,511 [1,252--1,838] & 2.12 [1.61--2.77] & 0.9 [0.4--1.6] \\
+CL-VLM + 3D (0-S) & 1,748 [1,462--2,106] & 1.79 [1.38--2.34] & 0.0 [0.0--0.1] \\
+Full CL-VLM+VOI & 1,784 [1,472--2,148] & 1.74 [1.35--2.25] & 0.0 [0.0--0.0] \\
+\textbf{Room-3D+48 h (No-VLM)} & \textbf{1,795 [1,488--2,161]} & \textbf{1.76 [1.37--2.28]} & \textbf{0.0 [0.0--0.0]} \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\section{Discussion}\label{sec:discussion}
+
+Integrating 15,384 real field observations, 60 multi-zone BIM blackout simulations, 14,415 weighted U.S. urban households, and 25 global megacity prototypes yields a unified physical and policy insight: carbon-focused building retrofits do not uniformly help or harm heat resilience; rather, they cross a quantifiable thermal-flow tipping threshold ($\Delta \bar{T}_{\text{outward}} = \bar{T}_{\text{in,eq}} - \bar{T}_{\text{out,hw}} = 0$). Below this threshold (extreme desert heat where outdoor air far exceeds indoor temperatures), airtightness and insulation buffer heat entry~\cite{baniassadi2018synergies}. Above it, covering 85\% of our real-BIM scenarios, 65.3\% of weighted U.S. urban homes, and 76\% of global megacities, winter-oriented air sealing without solar shading and night-flush traps indoor heat during grid failures~\cite{stone2023how,wang2025synergistic}. Because older, poorly shaded, low-thermal-mass housing and heightened urban heat island exposure concentrate among low-income, Black, Hispanic, and mobile-home urban residents~\cite{hsu2021disproportionate,shreevastava2025contemporary,rocha2024unprivileged,anguelovski2025heat,bednar2020recognition,carley2020justice,memmott2021sociodemographic}, single-objective carbon mandates widen environmental health disparities~\cite{obermeyer2019dissecting}.
+
+Our ablation and budget analyses also clarify the realistic role of AI in urban climate adaptation. Contrary to claims that large foundation models alone can automate building retrofits, 3D room-level geometry and short-term transient sensing, rather than VLM parameter count, drive the majority of blackout Peak HI accuracy, while open-loop VLMs fail severely. The value of lightweight (7B) closed-loop VLM integration lies in zero-API-fee semantic prior initialization and residual-weighted calibration that keeps monthly energy errors lowest (2.39\%) and refines survival-time predictions (9.45~h) without sacrificing physical consistency. Likewise, under finite municipal budgets, the primary efficiency gain over traditional \$1,100 audits stems from replacing costly on-site inspections with automated 3D room screening, while selective 48-hour sensing offers a targeted (+35.8k home) refinement where budgets allow.
+
+Four limitations define priorities for future work. First, while we externally validated our thermal-flow physics on 15,384 real field measurements from ASHRAE DB~II, the 48-hour indoor sensor traces in our 12-BIM benchmark remain simulated noisy observations; prospective field trials deploying low-cost loggers during summer weatherization cohorts are an essential next step. Second, our room-level corpus comprises 12 independent real IFC projects ($1/(n_{\text{cal}}+1)=8.33\%$ finite-sample CRC floor); expanding to 30--50 global urban housing BIMs will make $\alpha=5\%$ finite-sample CRC mathematically feasible without fallback. Third, our U.S. stock model maps RECS 2020 households onto five representative urban climates and our global analysis uses standardized residential prototypes rather than parcel-level housing inventories; integrating city-specific LiDAR footprints and fine-scale UHI maps will refine local targeting. Fourth, occupant adaptive behaviors (window operation, relocation to cooler rooms or community cooling centers) vary socially and physically and should be coupled with neighborhood nature-based cooling~\cite{wei2025urban}, distributed battery storage, and grid hardening in Regime~II and Regime~III cities~\cite{miranda2023change,mora2017global}.
+
+\backmatter
+
+\bmhead{Data availability}
+All 12 open-source IFC models, \texttt{Schependomlaan.ifc}, ASHRAE Global Thermal Comfort Database~II (v2.1.0), U.S. EIA RECS 2020 public microdata with 60 jackknife replicate weights, U.S./world GeoJSON boundaries, and 25 global city EPW weather files are publicly available open datasets.
+
+\bmhead{Code availability}
+All simulation, ASHRAE DB~II field-audit, physical tipping-criterion, zero-metadata 3D extraction, closed-loop VLM and non-VLM auditing, conformal risk control, RECS jackknife, 500-draw national physical and policy Monte Carlo, GIS mapping, and figure reproduction scripts are publicly archived at \url{https://github.com/adu63520-hash/urban-retrofit-heat-resilience} (with permanent Zenodo DOI minted upon publication).
+
+\bmhead{Author contributions}
+D.L. and Y.L. conceptualized the study; D.L., X.Z., and Y.L. developed the methodology; D.L. performed simulations, external validation, statistical analysis, and wrote the original draft; X.Z. supervised the project and reviewed and edited the manuscript.
+
+\bmhead{Competing interests}
+The authors declare no competing interests.
+
+\bibliography{sn-bibliography}
+
+\end{document}

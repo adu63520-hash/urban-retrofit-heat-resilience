@@ -1,0 +1,273 @@
+{
+  "dataset": "ASHRAE Global Thermal Comfort Database II (v2.1.0, UC Berkeley CBE)",
+  "n_nv_warm_observations": 15384,
+  "n_real_nv_buildings": 230,
+  "n_verified_non_inferred_buildings": 176,
+  "n_real_cities": 50,
+  "field_provenance": {
+    "direct_t_out_obs": 14295,
+    "direct_t_out_pct": 92.9,
+    "isd_daily_fallback_obs": 1089,
+    "verified_building_id_obs": 9422,
+    "verified_building_id_pct": 61.2
+  },
+  "moderate_warm_22_32C": {
+    "n_obs": 13499,
+    "mean_dt_in_minus_out_c": 1.56,
+    "pct_indoor_warmer_than_outdoor": 74.0
+  },
+  "extreme_hot_ge34C": {
+    "n_obs": 1158,
+    "mean_dt_in_minus_out_c": -4.76,
+    "pct_indoor_cooler_than_outdoor": 86.9
+  },
+  "empirical_zero_crossing_t_crit_c": 29.5,
+  "empirical_t_crit_bldg_boot_ci95": [
+    28.26,
+    30.97
+  ],
+  "sensitivity_subsets": {
+    "full_nv_warm": {
+      "n_obs": 15384,
+      "n_buildings": 230,
+      "n_cities": 50,
+      "slope_dt_per_c": -0.598,
+      "t_crit_c": 29.5,
+      "t_crit_bldg_boot_ci95": [
+        28.26,
+        30.97
+      ],
+      "mod_22_32_n": 13499,
+      "mod_22_32_mean_dt_c": 1.56,
+      "mod_22_32_pct_warmer": 74.0,
+      "ext_ge34_n": 1158,
+      "ext_ge34_mean_dt_c": -4.76,
+      "ext_ge34_pct_cooler": 86.9
+    },
+    "direct_t_out_only": {
+      "n_obs": 14295,
+      "n_buildings": 219,
+      "n_cities": 43,
+      "slope_dt_per_c": -0.604,
+      "t_crit_c": 29.4,
+      "t_crit_bldg_boot_ci95": [
+        28.25,
+        30.89
+      ],
+      "mod_22_32_n": 12447,
+      "mod_22_32_mean_dt_c": 1.46,
+      "mod_22_32_pct_warmer": 72.5,
+      "ext_ge34_n": 1142,
+      "ext_ge34_mean_dt_c": -4.79,
+      "ext_ge34_pct_cooler": 86.7
+    },
+    "verified_building_id_only": {
+      "n_obs": 9422,
+      "n_buildings": 176,
+      "n_cities": 20,
+      "slope_dt_per_c": -0.614,
+      "t_crit_c": 30.2,
+      "t_crit_bldg_boot_ci95": [
+        29.18,
+        32.27
+      ],
+      "mod_22_32_n": 8912,
+      "mod_22_32_mean_dt_c": 1.91,
+      "mod_22_32_pct_warmer": 75.6,
+      "ext_ge34_n": 70,
+      "ext_ge34_mean_dt_c": -1.09,
+      "ext_ge34_pct_cooler": 68.6
+    },
+    "strictest_direct_tout_and_verified_bid": {
+      "n_obs": 9422,
+      "n_buildings": 176,
+      "n_cities": 20,
+      "slope_dt_per_c": -0.614,
+      "t_crit_c": 30.2,
+      "t_crit_bldg_boot_ci95": [
+        29.19,
+        31.9
+      ],
+      "mod_22_32_n": 8912,
+      "mod_22_32_mean_dt_c": 1.91,
+      "mod_22_32_pct_warmer": 75.6,
+      "ext_ge34_n": 70,
+      "ext_ge34_mean_dt_c": -1.09,
+      "ext_ge34_pct_cooler": 68.6
+    }
+  },
+  "typology_stratification": {
+    "multifamily housing": {
+      "n_obs": 4663,
+      "n_buildings": 161,
+      "n_cities": 22,
+      "slope_dt_per_c": -0.445,
+      "t_crit_c": 30.44,
+      "t_crit_bldg_boot_ci95": [
+        27.82,
+        33.02
+      ],
+      "mod_22_32_n": 3746,
+      "mod_22_32_mean_dt_c": 1.46,
+      "mod_22_32_pct_warmer": 78.9,
+      "ext_ge34_n": 648,
+      "ext_ge34_mean_dt_c": -3.61,
+      "ext_ge34_pct_cooler": 86.7
+    },
+    "office": {
+      "n_obs": 10324,
+      "n_buildings": 57,
+      "n_cities": 32,
+      "slope_dt_per_c": -0.754,
+      "t_crit_c": 28.88,
+      "t_crit_bldg_boot_ci95": [
+        27.79,
+        31.07
+      ],
+      "mod_22_32_n": 9375,
+      "mod_22_32_mean_dt_c": 1.59,
+      "mod_22_32_pct_warmer": 71.8,
+      "ext_ge34_n": 497,
+      "ext_ge34_mean_dt_c": -6.23,
+      "ext_ge34_pct_cooler": 86.7
+    },
+    "classroom": {
+      "n_obs": 246,
+      "n_buildings": 6,
+      "n_cities": 5,
+      "slope_dt_per_c": -0.824,
+      "t_crit_c": 28.64,
+      "t_crit_bldg_boot_ci95": [
+        26.98,
+        31.68
+      ],
+      "mod_22_32_n": 240,
+      "mod_22_32_mean_dt_c": 2.02,
+      "mod_22_32_pct_warmer": 86.2,
+      "ext_ge34_n": 4,
+      "ext_ge34_mean_dt_c": -5.4,
+      "ext_ge34_pct_cooler": 100.0
+    }
+  },
+  "leave_one_city_out_cv": {
+    "n_cities_evaluated": 50,
+    "obs_weighted_mae_c": 2.18,
+    "city_unweighted_median_mae_c": 1.73,
+    "sign_classification_acc_pct": 77.0
+  },
+  "bin_validation_mae_c": 1.21,
+  "bin_validation_rmse_c": 1.78,
+  "bin_validation_r2": 0.518,
+  "bins": [
+    {
+      "t_out_bin": "22-24",
+      "t_out_mid_c": 23.0,
+      "n_obs": 2175,
+      "obs_t_in_mean_c": 26.53,
+      "obs_t_in_sd_c": 2.67,
+      "obs_dt_in_minus_out_c": 3.17,
+      "obs_dt_se_c": 0.054,
+      "obs_hi_mean_c": 26.66,
+      "pct_indoor_warmer_than_out": 91.2
+    },
+    {
+      "t_out_bin": "24-26",
+      "t_out_mid_c": 25.0,
+      "n_obs": 2754,
+      "obs_t_in_mean_c": 27.52,
+      "obs_t_in_sd_c": 2.51,
+      "obs_dt_in_minus_out_c": 2.51,
+      "obs_dt_se_c": 0.047,
+      "obs_hi_mean_c": 28.47,
+      "pct_indoor_warmer_than_out": 88.1
+    },
+    {
+      "t_out_bin": "26-28",
+      "t_out_mid_c": 27.0,
+      "n_obs": 4066,
+      "obs_t_in_mean_c": 29.39,
+      "obs_t_in_sd_c": 2.14,
+      "obs_dt_in_minus_out_c": 2.29,
+      "obs_dt_se_c": 0.033,
+      "obs_hi_mean_c": 32.02,
+      "pct_indoor_warmer_than_out": 87.0
+    },
+    {
+      "t_out_bin": "28-30",
+      "t_out_mid_c": 29.0,
+      "n_obs": 2663,
+      "obs_t_in_mean_c": 28.61,
+      "obs_t_in_sd_c": 3.2,
+      "obs_dt_in_minus_out_c": -0.29,
+      "obs_dt_se_c": 0.063,
+      "obs_hi_mean_c": 31.41,
+      "pct_indoor_warmer_than_out": 49.5
+    },
+    {
+      "t_out_bin": "30-32",
+      "t_out_mid_c": 31.0,
+      "n_obs": 1841,
+      "obs_t_in_mean_c": 30.19,
+      "obs_t_in_sd_c": 2.26,
+      "obs_dt_in_minus_out_c": -0.68,
+      "obs_dt_se_c": 0.056,
+      "obs_hi_mean_c": 33.61,
+      "pct_indoor_warmer_than_out": 39.5
+    },
+    {
+      "t_out_bin": "32-34",
+      "t_out_mid_c": 33.0,
+      "n_obs": 727,
+      "obs_t_in_mean_c": 30.81,
+      "obs_t_in_sd_c": 2.03,
+      "obs_dt_in_minus_out_c": -1.78,
+      "obs_dt_se_c": 0.074,
+      "obs_hi_mean_c": 33.89,
+      "pct_indoor_warmer_than_out": 16.6
+    },
+    {
+      "t_out_bin": "34-36",
+      "t_out_mid_c": 35.0,
+      "n_obs": 552,
+      "obs_t_in_mean_c": 31.35,
+      "obs_t_in_sd_c": 3.84,
+      "obs_dt_in_minus_out_c": -3.42,
+      "obs_dt_se_c": 0.174,
+      "obs_hi_mean_c": 35.6,
+      "pct_indoor_warmer_than_out": 19.4
+    },
+    {
+      "t_out_bin": "36-38",
+      "t_out_mid_c": 37.0,
+      "n_obs": 210,
+      "obs_t_in_mean_c": 28.83,
+      "obs_t_in_sd_c": 3.44,
+      "obs_dt_in_minus_out_c": -7.86,
+      "obs_dt_se_c": 0.237,
+      "obs_hi_mean_c": 28.91,
+      "pct_indoor_warmer_than_out": 2.4
+    },
+    {
+      "t_out_bin": "38-40",
+      "t_out_mid_c": 39.0,
+      "n_obs": 234,
+      "obs_t_in_mean_c": 34.57,
+      "obs_t_in_sd_c": 2.93,
+      "obs_dt_in_minus_out_c": -4.01,
+      "obs_dt_se_c": 0.19,
+      "obs_hi_mean_c": 47.4,
+      "pct_indoor_warmer_than_out": 2.1
+    },
+    {
+      "t_out_bin": "40-42",
+      "t_out_mid_c": 41.0,
+      "n_obs": 116,
+      "obs_t_in_mean_c": 34.57,
+      "obs_t_in_sd_c": 3.06,
+      "obs_dt_in_minus_out_c": -5.58,
+      "obs_dt_se_c": 0.279,
+      "obs_hi_mean_c": 44.92,
+      "pct_indoor_warmer_than_out": 0.0
+    }
+  ]
+}

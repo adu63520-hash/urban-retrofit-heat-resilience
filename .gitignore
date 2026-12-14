@@ -1,0 +1,27 @@
+# Virtual environment & Python cache
+.venv
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local-only symlinks to large external datasets (see README for open download links)
+data/ifc
+data/recs2020
+data/epw_global
+data/ifc_corpus_manifest.json
+
+# Downloaded template archive & old draft folder
+*.zip
+manuscript_nature_cities/
+
+# LaTeX intermediate build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.spl
+*.synctex.gz
+*.toc
